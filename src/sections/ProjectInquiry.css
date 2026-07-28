@@ -1,0 +1,467 @@
+/* Container Layout */
+.inquiry-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  background-color: #ffffff;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  color: #111111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.inquiry-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 60px;
+  width: 70%;
+
+  /* background-color: #d1d1d1; */
+}
+
+/* Left Form Section */
+.inquiry-form-section {
+  flex: 1.2;
+}
+
+.inquiry-form-section h2 {
+  text-align: center;
+}
+
+.inquiry-title {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 80px;
+  letter-spacing: -0.5px;
+}
+
+.inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.form-row {
+  display: flex;
+  gap: 30px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  width: 100%;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111111;
+}
+
+/* Minimalist Underline Inputs */
+.form-group input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #d1d1d1;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 15px;
+  color: #111111;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  border-bottom-color: #10b981; /* Accent Green */
+}
+
+/* Custom Phone Input Styling */
+.phone-input-wrapper {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.phone-input-wrapper .globe-icon {
+  font-size: 14px;
+  margin-right: 4px;
+  color: #555;
+}
+
+.phone-input-wrapper .arrow-icon {
+  font-size: 10px;
+  margin-right: 8px;
+  color: #555;
+}
+
+.phone-input-wrapper input {
+  padding-left: 5px;
+}
+
+/* Submit Button with Cursive/Serif styling */
+.form-submit {
+  margin-top: 15px;
+  text-align: center;
+}
+
+.submit-btn {
+  background: none;
+  border: none;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 18px;
+  color: #111111;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.submit-btn:hover {
+  color: #10b981;
+  transform: translateY(-1px);
+}
+
+/* Right Image Section (Tilted Polaroid with Green Tape) */
+/* =========================================================
+   RIGHT IMAGE SECTION - PREMIUM ANIMATED POLAROID
+========================================================= */
+
+.inquiry-image-section {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+  perspective: 1000px; /* 3D depth effect ke liye */
+}
+
+/* Polaroid Card Base & Floating Animation */
+.polaroid-wrapper {
+  position: relative;
+  transform: rotate(2.5deg);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.08),
+    0 5px 15px rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 12px 12px 16px 12px; /* Physical Polaroid Frame Feel */
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  overflow: hidden;
+  cursor: pointer;
+
+  /* Entrance Animation + Continuous Floating Effect */
+  animation:
+    slideUpFade 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    floatingCard 6s ease-in-out infinite continuous 0.9s;
+}
+
+/* Image Inside Card */
+.polaroid-img {
+  width: 100%;
+  max-width: 360px;
+  height: 460px;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+  filter: contrast(1.02) brightness(0.98);
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s ease;
+}
+
+/* Green Tape Styling & Micro-Animation */
+.green-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.5deg);
+  width: 110px;
+  height: 26px;
+  background-color: #10b981; /* Hero Accent Green */
+  opacity: 0.92;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.4s ease,
+    background-color 0.3s ease;
+  clip-path: polygon(
+    0% 0%,
+    100% 2%,
+    98% 100%,
+    2% 98%
+  ); /* Real Tape Rough Edges */
+}
+
+/* Glass/Shine Reflection Overlay on Hover */
+.polaroid-wrapper::after {
+  content: "";
+  position: absolute;
+  top: -150%;
+  left: -150%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 55%
+  );
+  transform: rotate(30deg);
+  transition: all 0.8s ease;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   INTERACTIVE HOVER STATES
+--------------------------------------------------------- */
+
+.polaroid-wrapper:hover {
+  transform: rotate(0deg) scale(1.03) translateY(-8px);
+  box-shadow:
+    0 25px 45px rgba(16, 185, 129, 0.15),
+    0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Hover par inner photo thoda zoom in hoga */
+.polaroid-wrapper:hover .polaroid-img {
+  transform: scale(1.04);
+  filter: contrast(1.05) brightness(1.02);
+}
+
+/* Hover par Tape ka angle balance hoga */
+.polaroid-wrapper:hover .green-tape {
+  transform: translateX(-50%) rotate(0deg) scale(1.05);
+  background-color: #059669;
+}
+
+/* Hover par Glass Shine effect swipe karega */
+.polaroid-wrapper:hover::after {
+  top: 100%;
+  left: 100%;
+}
+
+/* ---------------------------------------------------------
+   KEYFRAME ANIMATIONS
+--------------------------------------------------------- */
+
+/* Page load / Scroll enter animation */
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) rotate(6deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(2.5deg) scale(1);
+  }
+}
+
+/* Subtle Smooth Floating Motion */
+@keyframes floatingCard {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(2.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.8deg);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .inquiry-image-section {
+    width: 100%;
+  }
+
+  .polaroid-wrapper {
+    animation: slideUpFade 0.8s ease forwards; /* Mobile pe float disabled for smooth performance */
+  }
+
+  .polaroid-img {
+    height: 360px;
+  }
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+
+/* Large Laptop */
+@media (max-width: 1200px) {
+  .inquiry-wrapper {
+    width: 85%;
+    gap: 40px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .inquiry-container {
+    padding: 50px 24px;
+  }
+
+  .inquiry-wrapper {
+    width: 100%;
+    gap: 40px;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .inquiry-form-section {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .inquiry-image-section {
+    width: 100%;
+    justify-content: center;
+    padding-top: 20px;
+  }
+
+  .polaroid-img {
+    max-width: 420px;
+    height: 420px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .inquiry-container {
+    padding: 30px;
+  }
+
+  .inquiry-wrapper {
+    width: 100%;
+    gap: 30px;
+  }
+
+  .inquiry-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .inquiry-form {
+    gap: 28px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+  }
+
+  .form-group input {
+    font-size: 15px;
+    padding: 10px 0;
+  }
+
+  .form-submit {
+    margin-top: 10px;
+  }
+
+  .submit-btn {
+    font-size: 17px;
+  }
+
+  .polaroid-wrapper {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .polaroid-img {
+    width: 100%;
+    height: 360px;
+  }
+
+  .green-tape {
+    width: 95px;
+    height: 22px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .inquiry-container {
+    padding: 30px 16px;
+  }
+
+  .inquiry-title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .inquiry-form {
+    gap: 24px;
+  }
+
+  .form-row {
+    gap: 24px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .form-group input {
+    font-size: 14px;
+  }
+
+  .submit-btn {
+    font-size: 16px;
+  }
+
+  .phone-input-wrapper .globe-icon {
+    font-size: 13px;
+  }
+
+  .polaroid-wrapper {
+    max-width: 300px;
+  }
+
+  .polaroid-img {
+    height: 300px;
+  }
+
+  .green-tape {
+    width: 80px;
+    height: 20px;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+  .inquiry-container {
+    padding: 24px 12px;
+  }
+
+  .inquiry-title {
+    font-size: 22px;
+  }
+
+  .submit-btn {
+    font-size: 15px;
+  }
+
+  .polaroid-wrapper {
+    max-width: 260px;
+  }
+
+  .polaroid-img {
+    height: 260px;
+  }
+}
