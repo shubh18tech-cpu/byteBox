@@ -1,0 +1,170 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  background: rgba(12, 12, 12, 0.75);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header__container {
+  max-width: 1280px;
+  margin: auto;
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.header__logo span {
+  color: #5b8cff;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.header__nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: 0.3s;
+  position: relative;
+}
+
+.header__nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #5b8cff;
+  transition: 0.3s;
+}
+
+.header__nav a:hover {
+  color: #5b8cff;
+}
+
+.header__nav a:hover::after {
+  width: 100%;
+}
+
+.resumeBtn {
+  padding: 8px 28px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #5b8cff;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.resumeBtn:hover {
+  transform: translateY(-3px);
+}
+
+.desktopBtn {
+  display: block;
+}
+
+.mobileBtn {
+  display: none;
+}
+
+.menuBtn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.menuBtn span {
+  width: 28px;
+  height: 2px;
+  background: #fff;
+  transition: 0.3s;
+}
+
+/* 1080px */
+
+@media (max-width: 1279px) {
+  .header__container {
+    padding: 18px 24px;
+  }
+
+  .header__nav {
+    gap: 22px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1079px) {
+  .menuBtn {
+    display: flex;
+  }
+
+  .desktopBtn {
+    display: none;
+  }
+
+  .mobileBtn {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .header__nav {
+    position: fixed;
+    top: 78px;
+    right: -100%;
+    width: 320px;
+    height: calc(100vh - 78px);
+    background: #111;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 40px;
+    transition: 0.35s;
+  }
+
+  .header__nav.active {
+    right: 0;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .header__container {
+    padding: 16px;
+  }
+
+  .header__logo {
+    font-size: 22px;
+  }
+
+  .header__nav {
+    width: 100%;
+  }
+
+  .resumeBtn {
+    width: 100%;
+  }
+}

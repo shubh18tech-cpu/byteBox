@@ -1,0 +1,312 @@
+.techStackSection {
+  width: 100%;
+  padding: 120px 0;
+  background: #050505;
+  position: relative;
+  overflow: hidden;
+}
+
+.techStackSection::before {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  left: -180px;
+  top: -150px;
+
+  background: #2563eb;
+
+  opacity: 0.08;
+
+  filter: blur(170px);
+}
+
+.techStackSection::after {
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  right: -180px;
+  bottom: -180px;
+
+  background: #00d4ff;
+
+  opacity: 0.06;
+
+  filter: blur(180px);
+}
+
+/* ========================= */
+
+.techContainer {
+  max-width: 1280px;
+
+  margin: auto;
+
+  padding: 0 30px;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+/* ========================= */
+
+.techHeading {
+  max-width: 760px;
+
+  margin: auto;
+
+  text-align: center;
+
+  margin-bottom: 80px;
+}
+
+.techHeading h2 {
+  color: #fff;
+
+  font-size: 56px;
+
+  line-height: 1.2;
+
+  margin: 20px 0;
+}
+
+.techHeading h2 span {
+  background: linear-gradient(90deg, #ffffff, #76a8ff);
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.techHeading p {
+  color: #a4a4a4;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+/* ========================= */
+
+.techCategories {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 35px;
+}
+
+/* ========================= */
+
+.techCategory {
+  padding: 35px;
+
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(18px);
+
+  transition: 0.35s;
+}
+
+.techCategory:hover {
+  border-color: rgba(37, 99, 235, 0.45);
+
+  transform: translateY(-6px);
+}
+
+/* ========================= */
+
+.categoryHeader {
+  margin-bottom: 30px;
+}
+
+.categoryHeader h3 {
+  color: #fff;
+
+  font-size: 28px;
+
+  margin-bottom: 10px;
+}
+
+.categoryHeader p {
+  color: #9d9d9d;
+
+  line-height: 1.7;
+}
+
+/* ========================= */
+
+.technologyGrid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 22px;
+}
+
+/* ========================= */
+
+.technologyCard {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 30px 20px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 24px;
+
+  transition: 0.35s;
+
+  overflow: hidden;
+}
+
+.technologyCard:hover {
+  transform: translateY(-8px);
+
+  border-color: #2563eb;
+
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.technologyCard::before {
+  content: "";
+
+  position: absolute;
+
+  width: 150px;
+  height: 150px;
+
+  background: rgba(37, 99, 235, 0.18);
+
+  border-radius: 50%;
+
+  filter: blur(70px);
+
+  top: -80px;
+
+  right: -80px;
+
+  opacity: 0;
+
+  transition: 0.35s;
+}
+
+.technologyCard:hover::before {
+  opacity: 1;
+}
+
+/* ========================= */
+
+.technologyIcon {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  width: 75px;
+
+  height: 75px;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  margin-bottom: 18px;
+
+  transition: 0.35s;
+}
+
+.technologyIcon svg {
+  font-size: 42px;
+
+  color: white;
+
+  transition: 0.35s;
+}
+
+.technologyCard:hover .technologyIcon {
+  background: #2563eb;
+}
+
+.technologyCard:hover .technologyIcon svg {
+  transform: rotate(-8deg) scale(1.15);
+}
+
+.technologyCard span {
+  color: #fff;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* ========================= */
+
+.techStats {
+  margin-top: 80px;
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 25px;
+}
+
+.techStatCard {
+  text-align: center;
+
+  padding: 30px;
+
+  border-radius: 24px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  transition: 0.35s;
+}
+
+.techStatCard:hover {
+  transform: translateY(-6px);
+
+  border-color: rgba(37, 99, 235, 0.4);
+}
+
+.techStatCard h3 {
+  font-size: 42px;
+
+  color: #fff;
+
+  margin-bottom: 10px;
+}
+
+.techStatCard span {
+  color: #999;
+
+  font-size: 15px;
+}

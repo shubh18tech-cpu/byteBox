@@ -1,0 +1,187 @@
+.process-section {
+  padding: 120px 20px;
+
+  background: #050505;
+}
+
+.process-section .section-title {
+  position: relative;
+
+  z-index: 2;
+
+  text-align: center;
+
+  margin-bottom: 70px;
+}
+
+.process-section .section-title span {
+  display: inline-block;
+
+  padding: 8px 18px;
+
+  border-radius: 50px;
+
+  background: rgba(139, 92, 246, 0.12);
+
+  color: #a78bfa;
+
+  border: 1px solid rgba(139, 92, 246, 0.25);
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+}
+
+.process-section .section-title h2 {
+  margin-top: 18px;
+
+  color: #fff;
+
+  font-size: clamp(2rem, 5vw, 3.2rem);
+
+  font-weight: 800;
+}
+
+.process-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 25px;
+}
+
+.process-card {
+  position: relative;
+
+  padding: 35px 25px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  border-radius: 24px;
+
+  backdrop-filter: blur(15px);
+
+  transition: 0.4s ease;
+
+  overflow: hidden;
+
+  opacity: 0;
+
+  transform: translateY(40px);
+
+  animation: processShow 0.8s forwards;
+}
+
+.process-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.process-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.process-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.process-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.process-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 160px;
+
+  height: 160px;
+
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.35),
+    transparent 70%
+  );
+
+  top: -80px;
+
+  right: -80px;
+
+  opacity: 0;
+
+  transition: 0.4s;
+}
+
+.process-card:hover::before {
+  opacity: 1;
+}
+
+.process-card:hover {
+  transform: translateY(-10px);
+
+  border-color: #8b5cf6;
+
+  box-shadow: 0 20px 50px rgba(139, 92, 246, 0.25);
+}
+
+.process-number {
+  font-size: 42px;
+
+  font-weight: 800;
+
+  color: #8b5cf6;
+
+  margin-bottom: 25px;
+}
+
+.process-card h3 {
+  color: #fff;
+
+  font-size: 20px;
+
+  margin-bottom: 15px;
+}
+
+.process-card p {
+  color: #94a3b8;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+@keyframes processShow {
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 992px) {
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .process-section {
+    padding: 90px 18px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-card {
+    padding: 30px 22px;
+  }
+}
