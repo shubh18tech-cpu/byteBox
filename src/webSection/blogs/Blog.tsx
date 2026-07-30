@@ -7,10 +7,10 @@ const Blog = () => {
     <section className="blog-section">
       <div className="container">
         <div className="blog-header">
-          <div>
-            <span className="blog-tag">My Blog</span>
+          <div className="blogHeading">
+            <span className="sectionBadge">My Blog</span>
 
-            <h2>Latest Articles & Insights</h2>
+            <h2>Latest Articles & <span>Insights</span></h2>
 
             <p>
               Sharing my experience, frontend knowledge and development journey.

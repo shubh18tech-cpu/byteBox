@@ -1,107 +1,82 @@
 .experience {
   width: 100%;
-
-  padding: 100px 0;
-
-  background: #050505;
+  padding: 40px 0;
+  background: var(--bg-primary);
 }
 
 .experienceContainer {
-  max-width: 1280px;
-
+  max-width: var(--container);
   margin: auto;
-
   padding: 0 30px;
-
   display: grid;
-
   grid-template-columns: 0.8fr 1.2fr;
-
   gap: 70px;
 }
 
 .experienceIntro {
   position: sticky;
-
   top: 100px;
-
   height: max-content;
 }
 
 .sectionBadge {
   display: inline-flex;
-
   padding: 8px 18px;
-
-  border-radius: 50px;
-
-  background: rgba(255, 255, 255, 0.06);
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-
-  color: #aaa;
-
-  font-size: 14px;
-
+  border-radius: var(--radius-full);
+  /* background: var(--bg-card); */
+  border: 1px solid var(--border);
+  /* color: var(--text-light); */
+    background: rgba(139, 92, 246, 0.12);
+  color: #a78bfa;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
   margin-bottom: 25px;
 }
 
 .experienceIntro h2 {
-  font-size: 38px;
-
+  font-size: var(--fs-h2);
   line-height: 1.2;
-
-  color: #fff;
-
-  font-weight: 700;
+  color: var(--heading);
+  font-weight: var(--fw-bold);
 }
 
 .experienceIntro h2 span {
-  background: linear-gradient(90deg, #fff, #777);
+  background: linear-gradient(90deg, var(--heading), var(--text-light));
 
   -webkit-background-clip: text;
-
   -webkit-text-fill-color: transparent;
 }
 
 .experienceIntro p {
-  color: #999;
-
-  font-size: 17px;
-
+  color: var(--text-light);
+  font-size: var(--fs-body);
   line-height: 1.8;
-
   margin-top: 25px;
 }
 
 .experienceStats {
   display: flex;
-
   gap: 30px;
-
   margin-top: 40px;
 }
 
 .experienceStats div {
   padding: 20px 30px;
-
-  border-radius: 20px;
-
-  background: rgba(255, 255, 255, 0.05);
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
 }
 
 .experienceStats h3 {
-  font-size: 35px;
-
-  color: #fff;
-
+  font-size: var(--fs-h2);
+  color: var(--heading);
+  font-weight: var(--fw-bold);
   margin: 0;
 }
 
 .experienceStats span {
-  color: #999;
+  color: var(--text-light);
+  font-size: var(--fs-small);
 }
 
 .timeline {
@@ -121,39 +96,33 @@
 
   width: 1px;
 
-  background: rgba(255, 255, 255, 0.15);
+  /* background: var(--border); */
+  background: #cecbcb;
 }
 
 .timelineItem {
   position: relative;
-
   display: flex;
-
   gap: 30px;
-
   margin-bottom: 40px;
 }
 
 .timelineDot {
   width: 50px;
-
   height: 50px;
-
   min-width: 50px;
 
   display: flex;
-
   align-items: center;
-
   justify-content: center;
 
-  border-radius: 50%;
+  border-radius: var(--radius-full);
 
-  background: #111;
+  background: var(--bg-card);
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border);
 
-  color: #fff;
+  color: var(--heading);
 
   z-index: 2;
 }
@@ -163,77 +132,64 @@
 
   padding: 30px;
 
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-card);
 
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
 
-  border-radius: 25px;
+  border-radius: var(--radius-lg);
 
   backdrop-filter: blur(15px);
 }
 
 .cardHeader {
   display: flex;
-
   justify-content: space-between;
-
   gap: 20px;
 }
 
 .experienceCard h3 {
-  color: #fff;
-
-  font-size: 24px;
-
+  color: var(--heading);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
   margin: 0 0 8px;
 }
 
 .experienceCard h4 {
-  color: #aaa;
-
-  font-size: 16px;
-
+  color: var(--text-light);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
   margin: 0;
 }
 
 .period {
   display: flex;
-
   align-items: center;
-
   gap: 8px;
 
-  color: #999;
+  color: var(--text-light);
 
-  font-size: 14px;
+  font-size: var(--fs-small);
 }
 
 .experienceCard p {
-  color: #999;
-
+  color: var(--text-light);
   line-height: 1.7;
-
   margin: 25px 0;
 }
 
 .techList {
   display: flex;
-
   gap: 10px;
-
   flex-wrap: wrap;
 }
 
 .techList span {
   padding: 7px 14px;
-
-  border-radius: 50px;
-
-  background: rgba(255, 255, 255, 0.08);
-
-  color: #ddd;
-
-  font-size: 13px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  color: var(--text);
+  font-size: var(--fs-small);
+  border: 1px solid var(--border);
 }
 
 @media (max-width: 1024px) {
@@ -243,7 +199,6 @@
 
   .experienceIntro {
     position: static;
-
     text-align: center;
   }
 }
@@ -258,7 +213,7 @@
   }
 
   .experienceIntro h2 {
-    font-size: 36px;
+    font-size: var(--fs-h2);
   }
 
   .timelineItem {
@@ -267,13 +222,20 @@
 
   .timelineDot {
     width: 40px;
-
     height: 40px;
-
     min-width: 40px;
+  }
+
+  .experienceCard {
+    padding: 20px;
   }
 
   .cardHeader {
     flex-direction: column;
+  }
+
+  .experienceStats {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 }

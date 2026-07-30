@@ -1,0 +1,51 @@
+body {
+  font-family: var(--font-family);
+
+  background: var(--bg-primary);
+
+  color: var(--text);
+
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+h1 {
+  font-size: var(--fs-display);
+
+  font-weight: var(--fw-black);
+
+  color: var(--heading);
+
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: var(--fs-h1);
+
+  font-weight: var(--fw-bold);
+
+  color: var(--heading);
+}
+
+h3 {
+  font-size: var(--fs-h2);
+
+  font-weight: var(--fw-bold);
+
+  color: var(--heading);
+}
+
+h4 {
+  font-size: var(--fs-h3);
+
+  font-weight: var(--fw-semibold);
+}
+
+p {
+  font-size: var(--fs-body);
+
+  color: var(--text-light);
+
+  line-height: 1.8;
+}

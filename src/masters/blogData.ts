@@ -13,7 +13,7 @@ export const blogs: BlogPost[] = [
     description:
       "Learn how to structure React applications with reusable components and clean architecture.",
     date: "July 2026",
-    image: "/images/blog/react.jpg",
+    image: "../assets/images/blog.avif",
   },
 
   {
@@ -22,7 +22,7 @@ export const blogs: BlogPost[] = [
     description:
       "Techniques to optimize React applications and improve user experience.",
     date: "June 2026",
-    image: "/images/blog/performance.jpg",
+    image: "../assets/images/blog.avif",
   },
 
   {
@@ -31,6 +31,6 @@ export const blogs: BlogPost[] = [
     description:
       "How design systems help developers build consistent interfaces.",
     date: "May 2026",
-    image: "/images/blog/design.jpg",
+    image: "../assets/images/blog.avif",
   },
 ];

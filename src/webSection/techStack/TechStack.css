@@ -1,254 +1,175 @@
 .techStackSection {
   width: 100%;
-  padding: 120px 0;
-  background: #050505;
+  padding: 40px 0;
+  background: var(--bg-primary);
   position: relative;
   overflow: hidden;
 }
 
 .techStackSection::before {
   content: "";
-
   position: absolute;
-
   width: 450px;
   height: 450px;
-
   left: -180px;
   top: -150px;
-
-  background: #2563eb;
-
+  background: var(--primary);
   opacity: 0.08;
-
   filter: blur(170px);
 }
 
 .techStackSection::after {
   content: "";
-
   position: absolute;
-
   width: 420px;
   height: 420px;
-
   right: -180px;
   bottom: -180px;
-
-  background: #00d4ff;
-
+  background: var(--accent);
   opacity: 0.06;
-
   filter: blur(180px);
 }
 
-/* ========================= */
-
 .techContainer {
-  max-width: 1280px;
-
+  max-width: var(--container);
   margin: auto;
-
   padding: 0 30px;
-
   position: relative;
-
   z-index: 2;
 }
 
-/* ========================= */
-
 .techHeading {
   max-width: 760px;
-
   margin: auto;
-
   text-align: center;
-
-  margin-bottom: 80px;
+  margin-bottom: var(--space-xl);
 }
 
 .techHeading h2 {
-  color: #fff;
-
-  font-size: 56px;
-
+  color: var(--heading);
+  font-size: var(--fs-h1);
   line-height: 1.2;
-
   margin: 20px 0;
+  font-weight: var(--fw-bold);
 }
 
 .techHeading h2 span {
-  background: linear-gradient(90deg, #ffffff, #76a8ff);
-
+  /* background: linear-gradient(90deg, var(--heading), var(--accent));
   -webkit-background-clip: text;
-
+  -webkit-text-fill-color: transparent; */
+   background: linear-gradient(90deg, var(--heading), var(--text-light));
+  -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .techHeading p {
-  color: #a4a4a4;
-
-  font-size: 18px;
-
+  color: var(--text-light);
+  font-size: var(--fs-body);
   line-height: 1.8;
 }
 
-/* ========================= */
-
 .techCategories {
   display: flex;
-
   flex-direction: column;
-
   gap: 35px;
 }
 
-/* ========================= */
-
 .techCategory {
   padding: 35px;
-
-  border-radius: 30px;
-
-  background: rgba(255, 255, 255, 0.05);
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
   backdrop-filter: blur(18px);
-
-  transition: 0.35s;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
 }
 
 .techCategory:hover {
   border-color: rgba(37, 99, 235, 0.45);
-
   transform: translateY(-6px);
 }
-
-/* ========================= */
 
 .categoryHeader {
   margin-bottom: 30px;
 }
 
 .categoryHeader h3 {
-  color: #fff;
-
-  font-size: 28px;
-
+  color: var(--heading);
+  font-size: var(--fs-h4);
   margin-bottom: 10px;
+  font-weight: var(--fw-semibold);
 }
 
 .categoryHeader p {
-  color: #9d9d9d;
-
+  color: var(--text-light);
   line-height: 1.7;
 }
 
-/* ========================= */
-
 .technologyGrid {
   display: grid;
-
   grid-template-columns: repeat(4, 1fr);
-
   gap: 22px;
 }
 
-/* ========================= */
-
 .technologyCard {
   position: relative;
-
   display: flex;
-
   flex-direction: column;
-
   justify-content: center;
-
   align-items: center;
-
   padding: 30px 20px;
-
   background: rgba(255, 255, 255, 0.04);
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  border-radius: 24px;
-
-  transition: 0.35s;
-
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
   overflow: hidden;
+  background-color: var(--bg-card);
 }
 
 .technologyCard:hover {
   transform: translateY(-8px);
-
-  border-color: #2563eb;
-
+  border-color: var(--primary);
   background: rgba(37, 99, 235, 0.08);
 }
 
 .technologyCard::before {
   content: "";
-
   position: absolute;
-
   width: 150px;
   height: 150px;
-
   background: rgba(37, 99, 235, 0.18);
-
   border-radius: 50%;
-
   filter: blur(70px);
-
   top: -80px;
-
   right: -80px;
-
   opacity: 0;
-
-  transition: 0.35s;
+  transition: var(--transition);
 }
 
 .technologyCard:hover::before {
   opacity: 1;
 }
 
-/* ========================= */
-
 .technologyIcon {
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   width: 75px;
-
   height: 75px;
-
-  border-radius: 20px;
-
+  border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.06);
-
   margin-bottom: 18px;
-
-  transition: 0.35s;
+  transition: var(--transition);
 }
 
 .technologyIcon svg {
   font-size: 42px;
-
-  color: white;
-
-  transition: 0.35s;
+  color: var(--heading);
+  transition: var(--transition);
 }
 
 .technologyCard:hover .technologyIcon {
-  background: #2563eb;
+  background: var(--primary);
 }
 
 .technologyCard:hover .technologyIcon svg {
@@ -256,57 +177,77 @@
 }
 
 .technologyCard span {
-  color: #fff;
-
-  font-size: 15px;
-
-  font-weight: 600;
-
+  color: var(--heading);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
   text-align: center;
 }
 
-/* ========================= */
-
 .techStats {
-  margin-top: 80px;
-
+  margin-top: var(--space-xl);
   display: grid;
-
   grid-template-columns: repeat(4, 1fr);
-
   gap: 25px;
 }
 
 .techStatCard {
   text-align: center;
-
   padding: 30px;
-
-  border-radius: 24px;
-
-  background: rgba(255, 255, 255, 0.05);
-
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  transition: 0.35s;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: var(--transition);
 }
 
 .techStatCard:hover {
   transform: translateY(-6px);
-
   border-color: rgba(37, 99, 235, 0.4);
 }
 
 .techStatCard h3 {
-  font-size: 42px;
-
-  color: #fff;
-
+  font-size: var(--fs-h2);
+  color: var(--heading);
   margin-bottom: 10px;
+  font-weight: var(--fw-bold);
 }
 
 .techStatCard span {
-  color: #999;
+  color: var(--text-light);
+  font-size: var(--fs-small);
+}
 
-  font-size: 15px;
+@media (max-width: 992px) {
+  .technologyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .techStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .techStackSection {
+    padding: var(--space-xl) 0;
+  }
+
+  .techContainer {
+    padding: 0 20px;
+  }
+
+  .techHeading h2 {
+    font-size: var(--fs-h2);
+  }
+
+  .techCategory {
+    padding: 25px;
+  }
+
+  .technologyGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .techStats {
+    grid-template-columns: 1fr;
+  }
 }

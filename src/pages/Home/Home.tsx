@@ -22,15 +22,15 @@ const Home = () => {
         <Hero />
         <About />
         <Experience />
+        <Achievements />
+        <Services />
         <Projects />
         <CaseStudies />
         <TechStack />
+        <DevelopmentProcess />
         <Testimonials />
         <Blog />
-        <Achievements />
-        <DevelopmentProcess />
         <ContactCTA />
-        <Services />
         <Footer />
       </div>
     </>

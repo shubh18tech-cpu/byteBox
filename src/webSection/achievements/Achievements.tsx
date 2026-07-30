@@ -6,9 +6,11 @@ const Achievements = () => {
     <section className="achievement-section">
       <div className="container">
         <div className="section-title">
-          <span>Achievements</span>
+          <span className="sectionBadge">Achievements</span>
 
-          <h2>Career Highlights</h2>
+          <h2>
+            Career <span>Highlights</span>
+          </h2>
         </div>
 
         <div className="achievement-grid">

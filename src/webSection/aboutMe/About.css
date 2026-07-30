@@ -1,155 +1,140 @@
 .about {
   width: 100%;
-
-  padding: 60px 0;
-
-  background: #050505;
+  padding: 40px 0;
+  background: var(--bg-primary);
 }
 
 .aboutContainer {
-  max-width: 1280px;
-
+  max-width: var(--container);
   width: 100%;
-
   margin: auto;
-
   padding: 0 30px;
-
   display: grid;
-
   grid-template-columns: 0.9fr 1.1fr;
-
   gap: 60px;
-
   align-items: center;
 }
 
-/* LEFT */
-
 .sectionBadge {
   display: inline-flex;
-
   padding: 8px 18px;
-
-  border-radius: 50px;
-
-  background: rgba(255, 255, 255, 0.06);
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-
-  color: #aaa;
-
-  font-size: 14px;
-
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-light);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
   margin-bottom: 25px;
 }
 
 .aboutContent h2 {
-  font-size: 38px;
-
+  font-size: var(--fs-h2);
   line-height: 1.2;
-
-  color: #fff;
-
-  font-weight: 700;
-
+  color: var(--heading);
+  font-weight: var(--fw-bold);
   margin-bottom: 25px;
 }
 
 .aboutContent h2 span {
-  background: linear-gradient(90deg, #fff, #777);
+  background: linear-gradient(90deg, var(--heading), var(--text-light));
 
   -webkit-background-clip: text;
-
   -webkit-text-fill-color: transparent;
 }
 
 .aboutContent p {
-  color: #999;
-
-  font-size: 14px;
-
+  color: var(--text-light);
+  font-size: var(--fs-small);
   line-height: 1.8;
-
   margin-bottom: 20px;
 }
 
 .aboutMeBtn {
-  padding: 8px 30px;
-  border-radius: 24px;
-  font-size: 14px;
-  font-weight: 500;
+  padding: 12px 30px;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
-
-/* RIGHT GRID */
 
 .aboutCardsGrid {
   display: grid;
-
   grid-template-columns: repeat(3, 1fr);
-
   gap: 20px;
 }
 
 .aboutCard {
+  position: relative;
+  overflow: hidden;
+
   padding: 25px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: var(--transition);
 
-  border-radius: 25px;
+  animation: achievementShow 0.8s forwards;
+}
 
-  background: rgba(255, 255, 255, 0.05);
+.aboutCard::before {
+  content: "";
+  position: absolute;
 
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 160px;
+  height: 160px;
 
-  transition: 0.3s;
+  top: -80px;
+  right: -80px;
+
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.35),
+    transparent 70%
+  );
+
+  opacity: 0;
+  transition: var(--transition);
+
+  pointer-events: none;
+}
+
+.aboutCard:hover::before {
+  opacity: 1;
 }
 
 .aboutCard:hover {
-  transform: translateY(-8px);
-
-  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-10px);
+  border-color: #8b5cf6;
+  box-shadow: 0 20px 50px rgba(139, 92, 246, 0.25);
 }
 
 .cardIcon {
   width: 55px;
-
   height: 55px;
-
   display: flex;
-
   align-items: center;
-
   justify-content: center;
-
-  border-radius: 18px;
-
-  background: rgba(255, 255, 255, 0.08);
-
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
   margin-bottom: 20px;
 }
 
 .cardIcon svg {
-  font-size: 28px;
-
-  color: #61dafb;
+  font-size: var(--fs-h4);
+  color: var(--primary);
 }
 
 .aboutCard h3 {
-  color: #fff;
-
-  font-size: 18px;
-
+  color: var(--heading);
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
   margin-bottom: 10px;
 }
 
 .aboutCard p {
-  color: #999;
-
-  font-size: 14px;
-
+  color: var(--text-light);
+  font-size: var(--fs-small);
   line-height: 1.5;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 1100px) {
   .aboutContainer {
@@ -175,7 +160,7 @@
   }
 
   .aboutContent h2 {
-    font-size: 36px;
+    font-size: var(--fs-h2);
   }
 
   .aboutCardsGrid {

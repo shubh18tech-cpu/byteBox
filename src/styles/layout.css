@@ -1,0 +1,27 @@
+.container {
+  width: min(var(--container), 92%);
+
+  margin-inline: auto;
+}
+
+section {
+  padding: 120px 0;
+
+  position: relative;
+}
+
+.grid {
+  display: grid;
+}
+
+.flex {
+  display: flex;
+}
+
+.center {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}

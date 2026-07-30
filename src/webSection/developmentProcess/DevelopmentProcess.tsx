@@ -6,9 +6,11 @@ const DevelopmentProcess = () => {
     <section className="process-section">
       <div className="container">
         <div className="section-title">
-          <span>Development Process</span>
+          <span className="sectionBadge">Development Process</span>
 
-          <h2>How I Build Products</h2>
+          <h2>
+            How I Build <span>Products</span>
+          </h2>
         </div>
 
         <div className="process-grid">

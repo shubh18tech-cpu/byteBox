@@ -1,0 +1,39 @@
+.btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 15px 32px;
+
+  border-radius: var(--radius-full);
+
+  transition: var(--transition);
+
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--secondary);
+
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+
+  color: var(--heading);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+
+  color: #fff;
+}

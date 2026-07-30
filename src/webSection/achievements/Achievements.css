@@ -1,91 +1,100 @@
-/* Section Title Fix */
+.achievement-section {
+  width: 100%;
+  padding: 40px 0;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-section::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  top: -180px;
+  left: -180px;
+  background: var(--secondary);
+  opacity: 0.08;
+  filter: blur(180px);
+}
+
+.achievement-section::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  right: -150px;
+  background: var(--accent);
+  opacity: 0.06;
+  filter: blur(180px);
+}
 
 .achievement-section .section-title {
   position: relative;
   z-index: 2;
-
   text-align: center;
-
-  margin-bottom: 70px;
+  max-width: 760px;
+  margin: 0 auto 70px;
 }
 
-.achievement-section .section-title span {
-  display: inline-block;
-
+/* .achievement-section .section-title span {
+  display: inline-flex;
   padding: 8px 18px;
-
-  border-radius: 50px;
-
+  border-radius: var(--radius-full);
   background: rgba(139, 92, 246, 0.12);
-
   color: #a78bfa;
-
   border: 1px solid rgba(139, 92, 246, 0.25);
-
-  font-size: 14px;
-
-  font-weight: 600;
-
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
   letter-spacing: 0.08em;
-
-  opacity: 1;
 }
 
 .achievement-section .section-title h2 {
-  margin-top: 18px;
-
-  color: #ffffff;
-
-  font-size: clamp(2rem, 5vw, 3.2rem);
-
-  font-weight: 800;
-
-  opacity: 1;
-
+  margin-top: var(--space-md);
+  color: var(--heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: 1.2;
   text-shadow: 0 0 25px rgba(139, 92, 246, 0.15);
-}
-
-.achievement-section {
-  padding: 120px 20px;
-
-  background: #050505;
-}
+} */
 
 .achievement-grid {
+  max-width: var(--container);
+  margin: auto;
+  padding: 0 30px;
   display: grid;
-
   grid-template-columns: repeat(4, 1fr);
-
   gap: 25px;
+  position: relative;
+  z-index: 2;
+}
+.section-title h2 {
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  color: var(--heading);
+  font-weight: var(--fw-bold);
+}
+
+.section-title h2 span {
+  background: linear-gradient(90deg, var(--heading), var(--text-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .achievement-card {
   position: relative;
-
   padding: 35px 25px;
-
   text-align: center;
-
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.08),
-    rgba(255, 255, 255, 0.02)
-  );
-
-  border: 1px solid rgba(255, 255, 255, 0.1);
-
-  border-radius: 24px;
-
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   backdrop-filter: blur(15px);
-
-  transition: 0.4s ease;
-
   overflow: hidden;
-
+  transition: var(--transition);
   opacity: 0;
-
   transform: translateY(40px);
-
   animation: achievementShow 0.8s forwards;
 }
 
@@ -107,26 +116,18 @@
 
 .achievement-card::before {
   content: "";
-
   position: absolute;
-
-  width: 150px;
-
-  height: 150px;
-
+  width: 160px;
+  height: 160px;
+  top: -80px;
+  right: -80px;
   background: radial-gradient(
     circle,
     rgba(139, 92, 246, 0.35),
     transparent 70%
   );
-
-  top: -80px;
-
-  right: -80px;
-
   opacity: 0;
-
-  transition: 0.4s;
+  transition: var(--transition);
 }
 
 .achievement-card:hover::before {
@@ -135,47 +136,36 @@
 
 .achievement-card:hover {
   transform: translateY(-10px);
-
   border-color: #8b5cf6;
-
   box-shadow: 0 20px 50px rgba(139, 92, 246, 0.25);
 }
 
 .achievement-card h3 {
-  font-size: 48px;
-
-  margin: 0 0 15px;
-
-  font-weight: 800;
-
-  color: #fff;
+  font-size: clamp(2.5rem, 5vw, 3rem);
+  margin-bottom: var(--space-sm);
+  font-weight: var(--fw-black);
+  color: var(--heading);
 }
 
 .achievement-card h4 {
-  font-size: 18px;
-
-  color: #fff;
-
-  margin-bottom: 12px;
+  color: var(--heading);
+  font-size: var(--fs-h4);
+  margin-bottom: var(--space-sm);
+  font-weight: var(--fw-semibold);
 }
 
 .achievement-card p {
-  color: #94a3b8;
-
-  font-size: 14px;
-
-  line-height: 1.6;
+  color: var(--text-light);
+  font-size: var(--fs-small);
+  line-height: 1.7;
 }
 
 @keyframes achievementShow {
   to {
     opacity: 1;
-
     transform: translateY(0);
   }
 }
-
-/* Tablet */
 
 @media (max-width: 992px) {
   .achievement-grid {
@@ -183,14 +173,13 @@
   }
 }
 
-/* Mobile */
-
 @media (max-width: 650px) {
   .achievement-section {
-    padding: 90px 18px;
+    padding: 90px 0;
   }
 
   .achievement-grid {
+    padding: 0 18px;
     grid-template-columns: 1fr;
   }
 

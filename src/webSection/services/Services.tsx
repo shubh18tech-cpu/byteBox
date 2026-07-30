@@ -6,9 +6,9 @@ const Services = () => {
     <section className="services-section">
       <div className="container">
         <div className="section-title">
-          <span>Services</span>
+          <span className="sectionBadge">Services</span>
 
-          <h2>What I Do</h2>
+          <h2>What I <span>Do</span></h2>
         </div>
 
         <div className="services-grid">

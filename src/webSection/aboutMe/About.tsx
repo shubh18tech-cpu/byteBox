@@ -69,7 +69,7 @@ const About: React.FC = () => {
             delivering smooth user experiences.
           </p>
 
-          <button className="aboutMeBtn">More About Me</button>
+          <button className="btn btn-primary aboutMeBtn">More About Me</button>
         </div>
 
         {/* RIGHT CARDS */}

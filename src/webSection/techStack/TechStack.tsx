@@ -144,8 +144,8 @@ const TechStack: React.FC = () => {
           <span className="sectionBadge">Tech Stack</span>
 
           <h2>
-            Technologies I Use To
-            <span> Build Modern Products</span>
+            Technologies I Use To Build Modern
+            <span> Products</span>
           </h2>
 
           <p>

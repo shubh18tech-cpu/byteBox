@@ -7,9 +7,11 @@ const Testimonials = () => {
     <section className="testimonial-section">
       <div className="container">
         <div className="section-title">
-          <span>Testimonials</span>
+          <span className="sectionBadge">Testimonials</span>
 
-          <h2>What People Say About Me</h2>
+          <h2>
+            What People Say <span>About Me</span>
+          </h2>
         </div>
 
         <div className="testimonial-grid">

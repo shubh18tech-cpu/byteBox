@@ -1,0 +1,25 @@
+.text-center {
+  text-align: center;
+}
+
+.mt-lg {
+  margin-top: var(--space-lg);
+}
+
+.mb-lg {
+  margin-bottom: var(--space-lg);
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  background: var(--bg-card);
+
+  border: 1px solid var(--border);
+
+  border-radius: 24px;
+
+  transition: 0.3s;
+}

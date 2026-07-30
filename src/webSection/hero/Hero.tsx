@@ -1,11 +1,7 @@
 import React from "react";
 import "./Hero.css";
-
-// import heroImg from "../../assets/hero.png";
 import heroImg from "../../assets/images/heroImg.png";
-
 import { FaReact, FaHtml5, FaCss3Alt, FaJs } from "react-icons/fa";
-
 import { SiNextdotjs, SiTypescript } from "react-icons/si";
 
 const Hero: React.FC = () => {
@@ -22,7 +18,7 @@ const Hero: React.FC = () => {
 
           <h3>Hello, I'm</h3>
 
-          <h1>Shubham Kushwah</h1>
+          <h1>Shubham</h1>
 
           <h2>Frontend Developer</h2>
 
@@ -81,19 +77,19 @@ const Hero: React.FC = () => {
 
           {/* FLOATING TECHNOLOGIES */}
 
-          <div className="floatingTech tech1">
+          {/* <div className="floatingTech tech1">
             <FaReact />
 
             <span>React</span>
-          </div>
+          </div> */}
 
-          <div className="floatingTech tech2">
+          <div className="floatingTech tech3">
             <SiNextdotjs />
 
             <span>Next.js</span>
           </div>
 
-          <div className="floatingTech tech3">
+          <div className="floatingTech tech2">
             <SiTypescript />
 
             <span>TypeScript</span>
