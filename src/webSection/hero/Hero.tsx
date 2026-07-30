@@ -48,7 +48,7 @@ const Hero: React.FC = () => {
             </div>
 
             <div className="statCard">
-              <h3>4+</h3>
+              <h3>6+</h3>
               <span>Projects Delivered</span>
             </div>
 

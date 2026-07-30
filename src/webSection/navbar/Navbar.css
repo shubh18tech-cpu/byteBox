@@ -3,21 +3,16 @@
   inset: 0 0 auto 0;
   width: 100%;
   z-index: 999;
-
   background: color-mix(in srgb, var(--bg-primary) 75%, transparent);
   backdrop-filter: blur(18px);
-
   border-bottom: 1px solid var(--border);
-
   transition: var(--transition);
 }
 
 .header__container {
   width: min(var(--container), 92%);
   margin-inline: auto;
-
-  padding: 18px 0;
-
+  padding: 12px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -26,11 +21,8 @@
 .header__logo {
   font-size: 1.75rem;
   font-weight: var(--fw-bold);
-
   color: var(--heading);
-
   letter-spacing: 1px;
-
   transition: var(--transition);
 }
 
@@ -46,29 +38,20 @@
 
 .header__nav a {
   position: relative;
-
   color: var(--heading);
-
   font-size: 0.65rem;
-
   font-weight: var(--fw-medium);
-
   transition: var(--transition);
 }
 
 .header__nav a::after {
   content: "";
-
   position: absolute;
-
   left: 0;
   bottom: -8px;
-
   width: 0;
   height: 2px;
-
   background: var(--primary);
-
   transition: var(--transition);
 }
 
@@ -81,16 +64,12 @@
 }
 
 .resumeBtn {
-  padding: 10px 28px;
-
+  padding: 5px 18px;
   border-radius: var(--radius-full);
-
   background: var(--secondary);
-
   color: #fff;
-
-  font-weight: var(--fw-medium);
-
+  font-size: 13px;
+  font-weight: var(--fw-regular);
   transition: var(--transition);
 }
 
@@ -108,33 +87,23 @@
 
 .menuBtn {
   display: none;
-
   background: transparent;
-
   flex-direction: column;
-
   gap: 6px;
 }
 
 .menuBtn {
   display: none;
-
   background: transparent;
-
   border: none;
-
   color: #fff;
-
   font-size: 26px;
-
   cursor: pointer;
-
   transition: 0.3s;
 }
 
 .menuBtn:hover {
   color: #8b5cf6;
-
   transform: scale(1.1);
 }
 
@@ -168,22 +137,15 @@
 
   .header__nav {
     position: fixed;
-
     top: 78px;
     right: -100%;
-
     width: 320px;
     height: calc(100vh - 78px);
-
     padding: 40px;
-
     flex-direction: column;
     align-items: flex-start;
-
     background: var(--bg-card);
-
     border-left: 1px solid var(--border);
-
     transition: var(--transition);
   }
 
@@ -218,8 +180,8 @@
 }
 
 .themeBtn {
-  width: 42px;
-  height: 42px;
+  width: 35px;
+  height: 35px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.06);
@@ -236,7 +198,7 @@
 
 .themeBtn:hover {
   transform: translateY(-3px);
-  border-color: var(--accent);
+  border-color: var(--secondary);
 }
 
 .mobileTheme {

@@ -109,11 +109,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 32px;
+  padding: 8px 32px;
   border-radius: var(--radius-full);
+  font-size: 14px;
   font-weight: var(--fw-medium);
   text-decoration: none;
   transition: var(--transition);
+  text-align: center;
 }
 
 .primaryBtn {

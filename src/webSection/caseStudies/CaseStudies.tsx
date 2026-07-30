@@ -129,6 +129,7 @@ import {
 
 import collectionImg from "../../assets/images/arrnima.png";
 import referralImg from "../../assets/images/rcuAleartPortal.png";
+import type { Variants } from "framer-motion";
 
 interface CaseStudy {
   title: string;
@@ -152,16 +153,14 @@ const containerVariant = {
   },
 };
 
-const cardVariant = {
+const cardVariant: Variants = {
   hidden: {
     opacity: 0,
     y: 80,
   },
-
   visible: {
     opacity: 1,
     y: 0,
-
     transition: {
       duration: 0.8,
       ease: "easeOut",
@@ -169,16 +168,14 @@ const cardVariant = {
   },
 };
 
-const imageVariant = {
+const imageVariant: Variants = {
   hidden: {
     opacity: 0,
     scale: 0.9,
   },
-
   visible: {
     opacity: 1,
     scale: 1,
-
     transition: {
       duration: 0.9,
       ease: "easeOut",

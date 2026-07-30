@@ -22,16 +22,16 @@ const Navbar: React.FC = () => {
     localStorage.setItem("theme", newTheme);
   };
 
-  const navItems = [
-    "About",
-    "Experience",
-    "Projects",
-    "Case Studies",
-    "Technologies",
-    "Testimonials",
-    "Blog",
-    "Contact",
-  ];
+  // const navItems = [
+  //   "About",
+  //   "Experience",
+  //   "Projects",
+  //   "Case Studies",
+  //   "Technologies",
+  //   "Testimonials",
+  //   "Blog",
+  //   "Contact",
+  // ];
 
   return (
     <header className="header">
@@ -41,7 +41,7 @@ const Navbar: React.FC = () => {
         </a>
 
         <nav className={`header__nav ${menuOpen ? "active" : ""}`}>
-          {navItems.map((item) => (
+          {/* {navItems.map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase().replace(/\s/g, "-")}`}
@@ -49,7 +49,7 @@ const Navbar: React.FC = () => {
             >
               {item}
             </a>
-          ))}
+          ))} */}
 
           <button className="themeBtn mobileTheme" onClick={toggleTheme}>
             {theme === "dark" ? <MdOutlineLightMode /> : <MdLightMode />}
