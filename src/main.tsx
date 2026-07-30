@@ -16,7 +16,7 @@ import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter basename="/byteBox">
+    <BrowserRouter basename="/">
       <App />
     </BrowserRouter>
   </StrictMode>
