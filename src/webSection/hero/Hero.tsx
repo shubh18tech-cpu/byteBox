@@ -1,4 +1,3 @@
-import React from "react";
 import "./Hero.css";
 import heroImg from "../../assets/images/heroImg.png";
 import { FaReact, FaHtml5, FaCss3Alt, FaJs } from "react-icons/fa";

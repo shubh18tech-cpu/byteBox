@@ -322,12 +322,6 @@
     animation: shine 0.8s ease;
   }
 
-  @keyframes shine {
-    to {
-      transform: translateX(130%);
-    }
-  }
-
   .caseStudy {
     position: relative;
   }
@@ -475,6 +469,12 @@
   bottom: -80px;
   opacity: 0;
   transition: var(--transition);
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(130%);
+  }
 }
 
 .caseImageCard:hover::after {

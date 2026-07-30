@@ -115,7 +115,6 @@
 
 // export default CaseStudies;
 
-import React from "react";
 import "./CaseStudies.css";
 import { motion } from "framer-motion";
 import {

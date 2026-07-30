@@ -1,4 +1,3 @@
-import React from "react";
 import "./Experience.css";
 
 import { FaBriefcase, FaCalendarAlt } from "react-icons/fa";
