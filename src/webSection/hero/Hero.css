@@ -1,6 +1,6 @@
 .hero {
   width: 100%;
-  min-height: 100vh;
+  min-height: 90vh;
   display: flex;
   align-items: center;
   position: relative;
@@ -8,7 +8,7 @@
   background: var(--bg-primary);
   padding: 90px 0 40px;
   transition: var(--transition);
-  margin-bottom: 30px;
+  /* margin-bottom: 30px; */
 }
 
 .hero::before {
