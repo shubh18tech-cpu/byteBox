@@ -1,6 +1,5 @@
 import About from "../../webSection/aboutMe/About";
 import Achievements from "../../webSection/achievements/Achievements";
-import Blog from "../../webSection/blogs/Blog";
 import CaseStudies from "../../webSection/caseStudies/CaseStudies";
 import ContactCTA from "../../webSection/contactCTA/ContactCTA";
 import DevelopmentProcess from "../../webSection/developmentProcess/DevelopmentProcess";
