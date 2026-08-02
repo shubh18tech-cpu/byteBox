@@ -3,7 +3,7 @@ import { FaArrowRight } from "react-icons/fa";
 
 const ContactCTA = () => {
   return (
-    <section className="contact-cta-section">
+    <section className="contact-cta-section" id="contact">
       <div className="contact-cta-box">
         <div className="cta-glow"></div>
 
@@ -15,11 +15,10 @@ const ContactCTA = () => {
           I'm always open to discussing new projects, creative ideas and
           opportunities to build impactful digital experiences.
         </p>
-
-        <button className="cta-button">
+        <a className="cta-button" href="mailto:skushwah106@gmail.com">
           Start a Conversation
           <FaArrowRight />
-        </button>
+        </a>
       </div>
     </section>
   );

@@ -14,7 +14,7 @@ export const achievements: Achievement[] = [
   },
 
   {
-    number: "4+",
+    number: "6+",
     title: "Projects Delivered",
     description: "Successfully delivered scalable solutions"
   },

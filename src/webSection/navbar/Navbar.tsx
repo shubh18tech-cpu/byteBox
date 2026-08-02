@@ -33,6 +33,15 @@ const Navbar: React.FC = () => {
   //   "Contact",
   // ];
 
+  const downloadResume = () => {
+    const link = document.createElement("a");
+    link.href = `${import.meta.env.BASE_URL}ShubhamCv.pdf`;
+    link.download = "ShubhamCv.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <header className="header">
       <div className="container header__container">
@@ -55,15 +64,21 @@ const Navbar: React.FC = () => {
             {theme === "dark" ? <MdOutlineLightMode /> : <MdLightMode />}
           </button>
 
-          <button className="resumeBtn mobileBtn">Resume</button>
+          {/* <button className="resumeBtn mobileBtn">Resume</button> */}
+          <button className="resumeBtn mobileBtn" onClick={downloadResume}>
+            Resume
+          </button>
         </nav>
 
         <div className="headerActions">
-          <button className="resumeBtn desktopBtn">Resume</button>
-
-          <button className="themeBtn desktopTheme" onClick={toggleTheme}>
-            {theme === "dark" ? <MdOutlineLightMode /> : <MdLightMode />}
+          {/* <button className="resumeBtn desktopBtn">Resume</button> */}
+          <button className="resumeBtn desktopBtn" onClick={downloadResume}>
+            Resume
           </button>
+
+          {/* <button className="themeBtn desktopTheme" onClick={toggleTheme}>
+            {theme === "dark" ? <MdOutlineLightMode /> : <MdLightMode />}
+          </button> */}
         </div>
 
         {/* <button

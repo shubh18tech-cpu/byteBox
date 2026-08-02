@@ -1,124 +1,7 @@
-// import React from "react";
-// import "./CaseStudies.css";
-// import { FaArrowRight } from "react-icons/fa";
-
-// const CaseStudies = () => {
-//   const caseStudies = [
-//     {
-//       title: "Collection App",
-//       category: "Enterprise Application",
-
-//       challenge:
-//         "Develop a scalable frontend for collection management with authentication, reusable modules and responsive dashboards.",
-
-//       solution:
-//         "Built a reusable React architecture using TypeScript, Redux Toolkit and REST APIs while improving maintainability and performance.",
-
-//       results: [
-//         "Enterprise-grade UI",
-//         "Reusable Components",
-//         "Optimized API Integration",
-//       ],
-
-//       tech: ["React.js", "TypeScript", "Redux Toolkit", "REST API"],
-//     },
-
-//     {
-//       title: "RCU Alert Portal",
-//       category: "Enterprise Portal",
-
-//       challenge:
-//         "Build a secure role-based portal with fast navigation and seamless authentication.",
-
-//       solution:
-//         "Implemented authentication flow, dashboard modules and optimized routing using React and RTK Query.",
-
-//       results: [
-//         "Role Based Access",
-//         "Improved Performance",
-//         "Responsive Dashboard",
-//       ],
-
-//       tech: ["React.js", "RTK Query", "Vite", "JavaScript"],
-//     },
-//   ];
-
-//   return (
-//     <section className="caseStudies" id="caseStudies">
-//       <div className="caseContainer">
-//         <div className="caseHeader">
-//           <span className="sectionBadge">Case Studies</span>
-
-//           <h2>
-//             Real Projects,
-//             <span> Real Impact</span>
-//           </h2>
-
-//           <p>
-//             A closer look at how I solve frontend challenges and build scalable
-//             applications.
-//           </p>
-//         </div>
-
-//         <div className="caseGrid">
-//           {caseStudies.map((item, index) => (
-//             <div className="caseCard" key={index}>
-//               <div className="caseTop">
-//                 <div>
-//                   <span className="caseCategory">{item.category}</span>
-
-//                   <h3>{item.title}</h3>
-//                 </div>
-//               </div>
-
-//               <div className="caseBlock">
-//                 <h4>Challenge</h4>
-
-//                 <p>{item.challenge}</p>
-//               </div>
-
-//               <div className="caseBlock">
-//                 <h4>Solution</h4>
-
-//                 <p>{item.solution}</p>
-//               </div>
-
-//               <div className="caseBlock">
-//                 <h4>Results</h4>
-
-//                 <ul>
-//                   {item.results.map((result, i) => (
-//                     <li key={i}>{result}</li>
-//                   ))}
-//                 </ul>
-//               </div>
-
-//               <div className="caseFooter">
-//                 <div className="caseTech">
-//                   {item.tech.map((tech, i) => (
-//                     <span key={i}>{tech}</span>
-//                   ))}
-//                 </div>
-
-//                 <button>
-//                   View Case Study
-//                   <FaArrowRight />
-//                 </button>
-//               </div>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default CaseStudies;
-
 import "./CaseStudies.css";
 import { motion } from "framer-motion";
 import {
-  FaArrowRight,
+  // FaArrowRight,
   FaReact,
   FaLightbulb,
   FaCode,
@@ -190,45 +73,59 @@ const caseStudies: CaseStudy[] = [
     image: collectionImg,
 
     problem:
-      "The collection platform needed a modern scalable frontend capable of handling enterprise workflows while maintaining a clean and responsive user experience.",
+      "HDB Financial Services required a secure enterprise collection platform capable of handling large-scale collection workflows with high performance, security and scalability.",
 
     analysis:
-      "After studying the existing architecture I identified repetitive components, inconsistent state management and rendering bottlenecks affecting maintainability.",
+      "Designed the frontend architecture after analyzing business workflows, user journeys and API requirements to ensure maintainability and long-term scalability.",
 
     solution:
-      "Built reusable React components, adopted Redux Toolkit with RTK Query, improved routing, optimized rendering and created a modular frontend architecture.",
+      "Built the application from scratch using React, Redux Toolkit and REST APIs, implementing reusable components, secure authentication, API integration and a scalable frontend architecture while taking complete ownership of development.",
 
     outcome:
-      "Improved maintainability, increased development speed and delivered a scalable enterprise frontend ready for future enhancements.",
+      "Successfully delivered a production-ready enterprise platform with improved performance, maintainability and a seamless user experience for daily business operations.",
 
     learning:
-      "This project strengthened my understanding of enterprise frontend architecture, authentication flows, API integration and performance optimization.",
+      "Strengthened expertise in enterprise architecture, frontend ownership, technical decision making, API integration, security and building scalable production applications.",
 
-    tech: ["React", "TypeScript", "Redux Toolkit", "RTK Query", "REST API"],
+    tech: [
+      "React.js",
+      "CSS3",
+      "Redux Toolkit",
+      "REST APIs",
+      "API Integration",
+      "Enterprise Security",
+    ],
   },
 
   {
     title: "RCU Alert Portal",
     company: "HDB Financial Services",
-    duration: "2025",
+    duration: "2025 - Present",
     image: referralImg,
 
     problem:
-      "Develop a secure portal supporting authentication, authorization and responsive dashboards for operational teams.",
+      "Develop a secure enterprise portal to support nationwide risk investigation and verification workflows for internal RCU operations.",
 
     analysis:
-      "Reviewed user flow, API dependencies and authentication process to remove friction and improve navigation speed.",
+      "Analyzed investigation workflows, authentication requirements and API architecture to deliver a secure, scalable and role-based user experience.",
 
     solution:
-      "Implemented reusable layouts, protected routes, API abstraction and responsive UI using React and Redux.",
+      "Developed a secure React application with Redux Toolkit, role-based access, authentication, API integration and reusable frontend architecture while contributing to technical decisions and implementation.",
 
     outcome:
-      "Delivered a production-ready portal with better maintainability, cleaner architecture and smoother user experience.",
+      "Delivered a reliable enterprise portal that streamlined verification workflows, improved operational efficiency and supported secure nationwide investigations.",
 
     learning:
-      "Improved understanding of enterprise deployment, authentication architecture and production debugging.",
+      "Enhanced expertise in enterprise security, authentication, API integration, frontend architecture and building large-scale business-critical applications.",
 
-    tech: ["React", "Redux", "Vite", "Axios", "JavaScript"],
+    tech: [
+      "React.js",
+      "CSS3",
+      "Redux Toolkit",
+      "REST APIs",
+      "API Integration",
+      "Enterprise Security",
+    ],
   },
 ];
 
@@ -364,7 +261,7 @@ const CaseStudies: React.FC = () => {
                     ))}
                   </div>
 
-                  <motion.button
+                  {/* <motion.button
                     className="caseButton"
                     whileHover={{
                       scale: 1.05,
@@ -375,7 +272,7 @@ const CaseStudies: React.FC = () => {
                   >
                     Read Full Story
                     <FaArrowRight />
-                  </motion.button>
+                  </motion.button> */}
                 </div>
               </motion.div>
             </motion.div>

@@ -1,8 +1,6 @@
 import "./Projects.css";
-
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
-
-import collectionImg from "../../assets/images/heroImg.png";
+// import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import collectionImg from "../../assets/images/hdbfs.png";
 import arnnimaImg from "../../assets/images/arrnima.png";
 import sovTech from "../../assets/images/sovTech.png";
 import rcuAleartPortal from "../../assets/images/rcuAleartPortal.png";
@@ -11,41 +9,48 @@ const Projects: React.FC = () => {
   const projects = [
     {
       image: arnnimaImg,
-      title: "Arnnima",
-      type: "IT Startup Portal",
+      title: "Arnnima Solution",
+      type: "Corporate IT Website",
 
       description:
-        "A secure referral management portal with authentication, role based access and dynamic dashboard modules.",
+        "A modern corporate website built for Arnnima Solution to showcase software development, AI services, cloud solutions and digital transformation offerings with a strong focus on performance, SEO and responsive user experience.",
 
-      tech: ["React.js", "Vite", "RTK Query", "JavaScript"],
+      tech: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js"],
 
-      live: "#",
+      live: "https://arnnimasolution.com/",
       github: "#",
     },
 
     {
       image: sovTech,
       title: "SOV Technologies",
-
-      type: "Web Application",
+      type: "Corporate IT Website",
 
       description:
-        "A modern agriculture based platform focused on clean UI, responsive layouts and user friendly experiences.",
+        "Developed the official corporate website for SOV Technologies, showcasing IT staffing, custom software development, AI solutions and digital services with a responsive UI, reusable components and seamless API integration.",
 
-      tech: ["React.js", "CSS3", "API Integration", "Git"],
+      tech: ["React.js", "CSS3", "Axios", "API Integration", "Context API"],
 
-      live: "#",
+      live: "https://www.sovtechnologies.com/",
       github: "#",
     },
 
     {
       image: collectionImg,
       title: "Collection App",
-      type: "Enterprise Application",
-      description:
-        "A large scale collection platform built for HDB Financial Services. Developed responsive dashboards, authentication flows and API driven features.",
+      type: "Enterprise Collection Platform",
 
-      tech: ["React.js", "TypeScript", "Redux Toolkit", "REST API"],
+      description:
+        "Built a secure enterprise collection platform for HDB Financial Services from scratch while working onsite, leading frontend architecture, API integration and complete application ownership.",
+
+      tech: [
+        "React.js",
+        "CSS3",
+        "Redux Toolkit",
+        "REST APIs",
+        "API Integration",
+        "Enterprise Security",
+      ],
 
       live: "#",
       github: "#",
@@ -53,13 +58,20 @@ const Projects: React.FC = () => {
 
     {
       image: rcuAleartPortal,
-      title: "RCU Aleart Portal",
-      type: "Enterprise Portal",
+      title: "RCU Alert Portal",
+      type: "Enterprise Risk Investigation Portal",
 
       description:
-        "A secure referral management portal with authentication, role based access and dynamic dashboard modules.",
+        "Developed a secure enterprise portal for HDB Financial Services to support nationwide risk investigation and verification workflows, delivering role-based access, API integration and scalable frontend architecture.",
 
-      tech: ["React.js", "Vite", "RTK Query", "JavaScript"],
+      tech: [
+        "React.js",
+        "CSS3",
+        "Redux Toolkit",
+        "REST APIs",
+        "API Integration",
+        "Enterprise Security",
+      ],
 
       live: "#",
       github: "#",
@@ -84,7 +96,7 @@ const Projects: React.FC = () => {
             </p>
           </div>
           <div className="allProjectsBtn">
-            <button>View All Projects</button>
+            {/* <button>View All Projects</button> */}
           </div>
         </div>
 
@@ -110,7 +122,7 @@ const Projects: React.FC = () => {
                   ))}
                 </div>
 
-                <div className="projectButtons">
+                {/* <div className="projectButtons">
                   <a href={project.live}>
                     <FaExternalLinkAlt />
                     Live
@@ -120,7 +132,7 @@ const Projects: React.FC = () => {
                     <FaGithub />
                     Code
                   </a>
-                </div>
+                </div> */}
               </div>
             </div>
           ))}

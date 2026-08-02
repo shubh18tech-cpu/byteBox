@@ -61,7 +61,7 @@ const Experience: React.FC = () => {
             </div>
 
             <div>
-              <h3>4+</h3>
+              <h3>6+</h3>
               <span>Projects</span>
             </div>
           </div>

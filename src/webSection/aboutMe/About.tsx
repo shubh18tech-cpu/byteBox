@@ -1,4 +1,5 @@
 import "./About.css";
+// import { useNavigate } from "react-router-dom";
 
 import {
   FaReact,
@@ -10,6 +11,8 @@ import {
 } from "react-icons/fa";
 
 const About: React.FC = () => {
+  // const navigate = useNavigate();
+
   const aboutCards = [
     {
       icon: <FaReact />,
@@ -68,7 +71,13 @@ const About: React.FC = () => {
             delivering smooth user experiences.
           </p>
 
-          <button className="btn btn-primary aboutMeBtn">More About Me</button>
+          {/* <button className="btn btn-primary aboutMeBtn">More About Me</button> */}
+          {/* <button
+            className="btn btn-primary aboutMeBtn"
+            onClick={() => navigate("/about")}
+          >
+            More About Me
+          </button> */}
         </div>
 
         {/* RIGHT CARDS */}

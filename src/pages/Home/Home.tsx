@@ -5,9 +5,7 @@ import CaseStudies from "../../webSection/caseStudies/CaseStudies";
 import ContactCTA from "../../webSection/contactCTA/ContactCTA";
 import DevelopmentProcess from "../../webSection/developmentProcess/DevelopmentProcess";
 import Experience from "../../webSection/experience/Experience";
-import Footer from "../../webSection/footer/Footer";
 import Hero from "../../webSection/hero/Hero";
-import Navbar from "../../webSection/navbar/Navbar";
 import Projects from "../../webSection/projects/Projects";
 import Services from "../../webSection/services/Services";
 import TechStack from "../../webSection/techStack/TechStack";
@@ -18,7 +16,6 @@ const Home = () => {
   return (
     <>
       <div className="portfolio-container">
-        <Navbar />
         <Hero />
         <About />
         <Experience />
@@ -29,9 +26,8 @@ const Home = () => {
         <TechStack />
         <DevelopmentProcess />
         <Testimonials />
-        <Blog />
+        {/* <Blog /> */}
         <ContactCTA />
-        <Footer />
       </div>
     </>
   );

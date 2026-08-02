@@ -64,11 +64,11 @@
 }
 
 .resumeBtn {
-  padding: 5px 18px;
+  padding: 8px 18px;
   border-radius: var(--radius-full);
   background: var(--secondary);
   color: #fff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: var(--fw-regular);
   transition: var(--transition);
 }

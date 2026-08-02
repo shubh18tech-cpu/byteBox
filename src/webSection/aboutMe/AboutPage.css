@@ -1,0 +1,667 @@
+/* .aboutPage {
+  padding: 80px 0 30px 0;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+.sectionHeading {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 70px;
+}
+
+.sectionHeading h2 {
+  margin-top: 16px;
+  line-height: 1.2;
+}
+
+.sectionHeading h2 span {
+  color: var(--primary);
+}
+
+.sectionHeading p {
+  margin-top: 20px;
+}
+
+.aboutHero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 80px;
+  align-items: center;
+  min-height: 85vh;
+}
+
+.aboutHeroLeft h1 {
+  margin: 24px 0;
+  line-height: 1.08;
+}
+
+.aboutHeroLeft h1 span,
+.storyTitle h2 span,
+.sectionHeading h2 span {
+  background: linear-gradient(90deg, var(--heading), var(--text-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.heroDesc {
+  font-size: 1.08rem;
+  margin-bottom: 20px;
+}
+
+.aboutHeroLeft p {
+  max-width: 650px;
+}
+
+.aboutHeroLeft p + p {
+  margin-top: 18px;
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 42px;
+}
+
+.aboutHeroRight {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heroGlassCard {
+  width: 100%;
+  max-width: 430px;
+  padding: 45px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.heroGlassCard::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: var(--primary);
+  opacity: 0.08;
+  border-radius: 50%;
+  top: -120px;
+  right: -80px;
+}
+
+.heroGlassCard:hover {
+  transform: translateY(-10px);
+}
+
+.glassIcon {
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 28px;
+}
+
+.heroGlassCard h3 {
+  font-size: 1.6rem;
+  margin-bottom: 18px;
+}
+
+.heroGlassCard p {
+  line-height: 1.8;
+}
+
+.storySection {
+  margin: 60px 0;
+}
+
+.storyTitle {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.storyTitle h2 {
+  margin-top: 18px;
+}
+
+.storyTitle h2 span {
+  color: var(--primary);
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.storyContent p {
+  margin-bottom: 24px;
+  line-height: 1.9;
+}
+
+.storyCards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.storyCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 28px;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.storyCard:hover {
+  transform: translateY(-8px);
+}
+
+.storyIcon {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-size: 1.4rem;
+}
+
+.storyCard h4 {
+  color: var(--heading);
+  margin-bottom: 10px;
+}
+
+.storyCard p {
+  line-height: 1.7;
+}
+
+.whoSection {
+  margin: 60px 0;
+}
+
+.whoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.whoCard {
+  padding: 38px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.whoCard::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: var(--primary);
+  opacity: 0.05;
+  border-radius: 50%;
+  right: -70px;
+  top: -70px;
+}
+
+.whoCard:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.whoCard svg {
+  font-size: 2.4rem;
+  color: var(--primary);
+  margin-bottom: 26px;
+}
+
+.whoCard h3 {
+  font-size: 1.45rem;
+  margin-bottom: 16px;
+}
+
+.whoCard p {
+  line-height: 1.8;
+}
+
+.valuesSection {
+  margin: 60px 0;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.valueCard {
+  padding: 38px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.valueCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.valueCard:hover::before {
+  opacity: 1;
+}
+
+.valueCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.valueCard span {
+  display: inline-block;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: rgba(37, 99, 235, 0.18);
+  margin-bottom: 18px;
+}
+
+.valueCard h3 {
+  font-size: 1.45rem;
+  margin-bottom: 16px;
+}
+
+.valueCard p {
+  line-height: 1.8;
+}
+
+.philosophySection {
+  margin: 60px 0;
+}
+
+.quoteCard {
+  max-width: 950px;
+  margin: auto;
+  text-align: center;
+  padding: 70px 60px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.quoteCard::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.05;
+  top: -170px;
+  right: -120px;
+}
+
+.quoteMark {
+  display: inline-block;
+  font-size: 5rem;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.quoteCard h2 {
+  margin-bottom: 25px;
+}
+
+.quoteCard p {
+  max-width: 700px;
+  margin: auto;
+}
+
+.driveSection {
+  margin: 60px;
+}
+
+.driveGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.driveCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 35px 28px;
+  text-align: center;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.driveCard:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.driveCard svg {
+  font-size: 2.3rem;
+  color: var(--primary);
+  margin-bottom: 22px;
+}
+
+.driveCard h3 {
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+.driveCard p {
+  line-height: 1.8;
+}
+
+.beyondSection {
+  margin: 30px 0;
+}
+
+.beyondGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.beyondCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 35px;
+  text-align: center;
+  font-size: 2.4rem;
+  transition: var(--transition);
+}
+
+.beyondCard:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.beyondCard h4 {
+  margin-top: 20px;
+  color: var(--heading);
+}
+
+.futureSection {
+  margin: 30px 0;
+}
+
+.futureTimeline {
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+}
+
+.futureTimeline::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(var(--primary), var(--secondary));
+}
+
+.futureItem {
+  position: relative;
+  margin-left: 70px;
+  padding: 0 0 55px;
+}
+
+.futureDot {
+  position: absolute;
+  left: -62px;
+  top: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 4px solid var(--bg-primary);
+}
+
+.futureItem h3 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.futureItem p {
+  line-height: 1.8;
+}
+
+.aboutCta {
+  margin-top: 150px;
+}
+
+.ctaContent {
+  text-align: center;
+  padding: 80px 60px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-lg);
+  color: #fff;
+}
+
+.ctaContent .sectionBadge {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.ctaContent h2 {
+  color: #fff;
+  margin: 24px 0;
+}
+
+.ctaContent h2 span {
+  color: #fff;
+}
+
+.ctaContent p {
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 700px;
+  margin: auto;
+}
+
+.ctaButtons {
+  margin-top: 45px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.ctaButtons .btn-outline {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.ctaButtons .btn-outline:hover {
+  background: #fff;
+  color: var(--primary);
+}
+
+@media (max-width: 1080px) {
+  .aboutHero,
+  .storyGrid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .heroGlassCard {
+    max-width: 100%;
+  }
+
+  .driveGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .whoGrid,
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .aboutPage {
+    padding: 90px 0;
+  }
+
+  .aboutHero {
+    min-height: auto;
+  }
+
+  .quoteCard,
+  .ctaContent {
+    padding: 45px 30px;
+  }
+
+  .driveGrid,
+  .beyondGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .futureItem {
+    margin-left: 50px;
+  }
+
+  .futureTimeline::before {
+    left: 12px;
+  }
+
+  .futureDot {
+    left: -42px;
+  }
+
+  .heroButtons,
+  .ctaButtons {
+    flex-direction: column;
+  }
+
+  .heroButtons .btn,
+  .ctaButtons .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .aboutHero {
+    gap: 40px;
+  }
+
+  .heroGlassCard,
+  .storyCard,
+  .whoCard,
+  .valueCard {
+    padding: 28px 22px;
+  }
+
+  .quoteCard {
+    padding: 40px 22px;
+  }
+
+  .quoteMark {
+    font-size: 4rem;
+  }
+
+  .ctaContent {
+    padding: 45px 22px;
+  }
+
+  .storyCard {
+    flex-direction: column;
+  }
+
+  .storyIcon {
+    margin-bottom: 10px;
+  }
+} */
+
+
+/* ==========================================================
+   COMMON CARD
+========================================================== */
+
+.aboutCard {
+  position: relative;
+  overflow: hidden;
+
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+
+  transition: var(--transition);
+}
+
+.aboutCard::before {
+  content: "";
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  top: -120px;
+  right: -80px;
+
+  border-radius: 50%;
+
+  background: var(--primary);
+
+  opacity: .08;
+
+  transition: var(--transition);
+}
+
+.aboutCard:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+}
+
+.aboutCard:hover::before {
+  opacity: .12;
+}
+
+.heroGlassCard{
+    width:100%;
+    max-width:430px;
+    padding:45px;
+}
+

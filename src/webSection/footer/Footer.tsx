@@ -1,12 +1,6 @@
 import "./Footer.css";
 
-import {
-  FaGithub,
-  FaLinkedinIn,
-  FaTwitter,
-  FaEnvelope,
-  FaArrowUp,
-} from "react-icons/fa";
+import { FaLinkedinIn, FaTwitter, FaEnvelope, FaArrowUp } from "react-icons/fa";
 
 const Footer = () => {
   const scrollTop = () => {
@@ -35,19 +29,28 @@ const Footer = () => {
             </p>
 
             <div className="footer-social">
-              <a href="#" aria-label="Github">
+              {/* <a href="#" aria-label="Github">
                 <FaGithub />
-              </a>
-
-              <a href="#" aria-label="Linkedin">
+              </a> */}
+              <a
+                href="https://www.linkedin.com/in/shubham718/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
                 <FaLinkedinIn />
               </a>
 
-              <a href="#" aria-label="Twitter">
+              <a
+                href="https://x.com/Cont_Sovereign"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Twitter"
+              >
                 <FaTwitter />
               </a>
 
-              <a href="#" aria-label="Email">
+              <a href="mailto:skushwah106@gmail.com">
                 <FaEnvelope />
               </a>
             </div>
@@ -90,9 +93,9 @@ const Footer = () => {
               Have an idea or project? Let's build something great together.
             </p>
 
-            <a className="email-link">
+            <a className="email-link" href="mailto:skushwah106@gmail.com">
               <FaEnvelope />
-              hello@shubham.dev
+              skushwah106@gmail.com
             </a>
           </div>
         </div>

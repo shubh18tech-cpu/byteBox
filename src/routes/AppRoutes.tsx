@@ -1,11 +1,34 @@
+// import { Routes, Route } from "react-router-dom";
+
+// import Home from "../pages/Home/Home";
+// import AboutPage from "../webSection/aboutMe/AboutPage";
+
+// const AppRoutes = () => {
+//   return (
+//     <Routes>
+//       <Route path="/" element={<Home />} />
+//       <Route path="/about" element={<AboutPage />} />
+//     </Routes>
+//   );
+// };
+
+// export default AppRoutes;
+
 import { Routes, Route } from "react-router-dom";
 
+import Layout from "../layout/Layout";
+
 import Home from "../pages/Home/Home";
+import AboutPage from "../webSection/aboutMe/AboutPage";
 
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+
+        <Route path="/about" element={<AboutPage />} />
+      </Route>
     </Routes>
   );
 };

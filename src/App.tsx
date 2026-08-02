@@ -16,6 +16,7 @@
 import { useEffect } from "react";
 import AppRoutes from "./routes/AppRoutes";
 import "./App.css";
+import useScrollReveal from "./hooks/useScrollReveal";
 
 function App() {
   useEffect(() => {
@@ -23,6 +24,8 @@ function App() {
 
     document.documentElement.setAttribute("data-theme", savedTheme);
   }, []);
+
+  useScrollReveal();
 
   return (
     <div className="app-container">

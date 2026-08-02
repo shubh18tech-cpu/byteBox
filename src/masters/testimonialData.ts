@@ -1,6 +1,3 @@
-// import type { IconType } from "react-icons";
-// import { FaStar } from "react-icons/fa";
-
 export interface Testimonial {
   name: string;
   role: string;
@@ -10,34 +7,49 @@ export interface Testimonial {
   avatar: string;
 }
 
+import avatar1 from "../assets/images/hdbfs.png";
+import avatar2 from "../assets/images/sovTech.jpg";
+import avatar3 from "../assets/images/arnnima.jpg";
+import avatar4 from "../assets/images/tradeArth.jpg";
+
 export const testimonials: Testimonial[] = [
   {
-    name: "Rahul Sharma",
-    role: "Product Manager",
+    name: "Project Manager",
+    role: "Project Manager",
     company: "HDB Financial Services",
-    message:
-      "Shubham has excellent frontend skills and understands business requirements very well. His ability to build scalable and responsive applications is impressive.",
+    avatar: avatar1,
     rating: 5,
-    avatar: "https://i.pravatar.cc/150?img=12",
+    message:
+      "Shubham consistently delivered secure and scalable frontend solutions while working onsite. His ownership, technical decisions and API integration expertise helped us deliver enterprise features efficiently.",
   },
 
   {
-    name: "Amit Verma",
-    role: "Senior Software Engineer",
+    name: "Founder",
+    role: "Founder",
     company: "SOV Technologies",
-    message:
-      "A dedicated frontend developer who focuses on clean code, reusable components, and delivering quality user experiences.",
+    avatar: avatar2,
     rating: 5,
-    avatar: "https://i.pravatar.cc/150?img=33",
+    message:
+      "Shubham demonstrated excellent frontend expertise and professionalism throughout the project. His attention to detail, clean architecture and commitment to quality exceeded our expectations.",
   },
 
   {
-    name: "Priya Singh",
-    role: "UI/UX Designer",
-    company: "Digital Agency",
-    message:
-      "Working with Shubham was a great experience. He converts designs into pixel-perfect responsive interfaces.",
+    name: "Founder",
+    role: "Founder",
+    company: "Arnnima Solution",
+    avatar: avatar3,
     rating: 5,
-    avatar: "https://i.pravatar.cc/150?img=47",
+    message:
+      "Working with Shubham was a great experience. He transformed our requirements into a modern, responsive website with excellent performance, maintainability and user experience.",
+  },
+
+  {
+    name: "Founder",
+    role: "Founder",
+    company: "TradeArth",
+    avatar: avatar4,
+    rating: 5,
+    message:
+      "Shubham is a dependable frontend developer who takes complete ownership of his work. His ability to solve complex UI challenges and deliver scalable solutions makes him a valuable team member.",
   },
 ];

@@ -62,7 +62,7 @@
   gap: 20px;
 }
 
-.aboutCard {
+/* .aboutCard {
   position: relative;
   overflow: hidden;
 
@@ -105,7 +105,47 @@
   transform: translateY(-10px);
   border-color: #8b5cf6;
   box-shadow: 0 20px 50px rgba(139, 92, 246, 0.25);
+} */
+.aboutCard {
+  position: relative;
+  padding: 25px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(15px);
+  overflow: hidden;
+   backdrop-filter: blur(15px);
+  transition: var(--transition);
+
+  opacity: 0;
+  transform: translateY(40px);
+  animation: achievementShow 0.8s forwards;
 }
+
+.aboutCard:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.aboutCard:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.aboutCard:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.aboutCard:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.aboutCard:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.aboutCard:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
 
 .cardIcon {
   width: 55px;
@@ -113,8 +153,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
-  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  /* background: var(--bg-secondary); */
+  background: transparent;
   margin-bottom: 20px;
 }
 
@@ -135,6 +176,36 @@
   font-size: var(--fs-small);
   line-height: 1.5;
 }
+
+.aboutCard::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  top: -110px;
+  right: -110px;
+
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.55) 0%,
+    rgba(139, 92, 246, 0.25) 35%,
+    transparent 75%
+  );
+
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+.aboutCard:hover::before {
+  opacity: 1;
+}
+
+.aboutCard:hover {
+  /* transform: translateY(-10px); */
+  border-color: #8b5cf6;
+  box-shadow: 0 20px 50px rgba(139, 92, 246, 0.25);
+}
+
 
 @media (max-width: 1100px) {
   .aboutContainer {
