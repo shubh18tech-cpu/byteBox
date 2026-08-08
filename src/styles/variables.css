@@ -16,8 +16,8 @@
   --fs-h2: clamp(2rem, 3.5vw, 2.6rem);
   --fs-h3: clamp(1.4rem, 2.5vw, 1.8rem);
   --fs-h4: 1.2rem;
-  --fs-body: 0.95rem;
-  --fs-small: 0.80rem;
+  --fs-body: 1.2rem;
+  --fs-small: 1rem;
 
   /* Radius */
   --radius-sm: 10px;
@@ -37,7 +37,7 @@
   --transition: 0.35s ease;
 
   /* Container */
-  --container: 1280px;
+  --container: 1920px;
 
   /* Shadows */
   --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.08);

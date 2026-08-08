@@ -1,4 +1,4 @@
-.techStackSection {
+/* .techStackSection {
   width: 100%;
   padding: 40px 0;
   background: var(--bg-primary);
@@ -54,9 +54,6 @@
 }
 
 .techHeading h2 span {
-  /* background: linear-gradient(90deg, var(--heading), var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent; */
    background: linear-gradient(90deg, var(--heading), var(--text-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -249,5 +246,430 @@
 
   .techStats {
     grid-template-columns: 1fr;
+  }
+} */
+
+
+/* ========================================
+   TECH STACK SECTION
+======================================== */
+
+.techStackSection {
+  width: 100%;
+  min-height: 60vh;
+  padding: 100px 0;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ========================================
+   BACKGROUND GLOW
+======================================== */
+
+.techStackSection::before {
+  content: "";
+
+  position: absolute;
+
+  width: 420px;
+  height: 220px;
+
+  left: -180px;
+  top: -100px;
+
+  background: var(--primary);
+
+  opacity: 0.07;
+
+  filter: blur(120px);
+
+  pointer-events: none;
+}
+
+.techStackSection::after {
+  content: "";
+
+  position: absolute;
+
+  width: 400px;
+  height: 220px;
+
+  right: -180px;
+  bottom: -120px;
+
+  background: var(--accent);
+
+  opacity: 0.05;
+
+  filter: blur(120px);
+
+  pointer-events: none;
+}
+
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.techContainer {
+  width: min(var(--container), 92%);
+
+  margin-inline: auto;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+
+/* ========================================
+   HEADING
+======================================== */
+
+.techHeading {
+  margin-bottom: 70px;
+}
+
+.techHeading span {
+  display: inline-block;
+
+  color: var(--primary);
+
+  font-size: 0.65rem;
+
+  font-weight: var(--fw-semibold);
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  opacity: 0.9;
+}
+
+
+/* ========================================
+   MARQUEE WRAPPER
+======================================== */
+
+.technologyMarquee {
+  width: 100%;
+
+  overflow: hidden;
+
+  position: relative;
+}
+
+
+/* ========================================
+   FADE EFFECT ON SIDES
+======================================== */
+
+.technologyMarquee::before,
+.technologyMarquee::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  width: 80px;
+
+  height: 100%;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+.technologyMarquee::before {
+  left: 0;
+
+  background: linear-gradient(
+    to right,
+    var(--bg-primary),
+    transparent
+  );
+}
+
+.technologyMarquee::after {
+  right: 0;
+
+  background: linear-gradient(
+    to left,
+    var(--bg-primary),
+    transparent
+  );
+}
+
+
+/* ========================================
+   MOVING TRACK
+======================================== */
+
+.technologyTrack {
+  width: max-content;
+
+  display: flex;
+
+  align-items: center;
+
+  animation: technologyMoveRight 28s linear infinite;
+
+  will-change: transform;
+}
+
+
+/* ========================================
+   TECHNOLOGY GROUP
+======================================== */
+
+.technologyGroup {
+  display: flex;
+
+  align-items: center;
+
+  gap: 80px;
+
+  padding-right: 46px;
+
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   TECHNOLOGY ITEM
+======================================== */
+
+.technologyItem {
+  min-width: 90px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  text-align: center;
+
+  cursor: default;
+
+  flex-shrink: 0;
+
+  transition:
+    transform 0.3s ease;
+}
+
+
+/* ========================================
+   ICON
+======================================== */
+
+.technologyIcon {
+  width: 55px;
+
+  height: 55px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 32px;
+
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease;
+}
+
+
+/* ========================================
+   TECHNOLOGY NAME
+======================================== */
+
+.technologyItem span {
+  color: var(--text-light);
+
+  font-size: 1.1rem;
+
+  font-weight: var(--fw-medium);
+
+  white-space: nowrap;
+
+  transition:
+    color 0.3s ease;
+}
+
+
+/* ========================================
+   HOVER
+======================================== */
+
+.technologyItem:hover {
+  transform: translateY(-5px);
+}
+
+.technologyItem:hover .technologyIcon {
+  transform: scale(1.12);
+
+  filter: drop-shadow(
+    0 0 10px currentColor
+  );
+}
+
+.technologyItem:hover span {
+  color: var(--heading);
+}
+
+
+/* ========================================
+   PAUSE ON HOVER
+======================================== */
+
+.technologyMarquee:hover .technologyTrack {
+  animation-play-state: paused;
+}
+
+
+/* ========================================
+   RIGHTWARD CONTINUOUS ANIMATION
+======================================== */
+
+@keyframes technologyMoveRight {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1079px) {
+  .techStackSection {
+    padding: 30px 0 34px;
+  }
+
+  .technologyGroup {
+    gap: 38px;
+
+    padding-right: 38px;
+  }
+
+  .technologyTrack {
+    animation-duration: 25s;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .techStackSection {
+    padding: 28px 0 32px;
+  }
+
+  .techHeading {
+    margin-bottom: 20px;
+  }
+
+  .techHeading span {
+    font-size: 0.58rem;
+
+    letter-spacing: 1.2px;
+  }
+
+  .technologyGroup {
+    gap: 30px;
+
+    padding-right: 30px;
+  }
+
+  .technologyTrack {
+    animation-duration: 22s;
+  }
+
+  .technologyIcon {
+    width: 42px;
+
+    height: 42px;
+
+    font-size: 29px;
+  }
+
+  .technologyItem {
+    min-width: 66px;
+
+    gap: 7px;
+  }
+
+  .technologyItem span {
+    font-size: 0.6rem;
+  }
+
+  .technologyMarquee::before,
+  .technologyMarquee::after {
+    width: 45px;
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 476px) {
+  .techStackSection {
+    padding: 25px 0 30px;
+  }
+
+  .technologyGroup {
+    gap: 26px;
+
+    padding-right: 26px;
+  }
+
+  .technologyTrack {
+    animation-duration: 20s;
+  }
+
+  .technologyIcon {
+    width: 40px;
+
+    height: 40px;
+
+    font-size: 27px;
+  }
+
+  .technologyItem {
+    min-width: 62px;
+  }
+
+  .technologyItem span {
+    font-size: 0.57rem;
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .technologyTrack {
+    animation: none;
   }
 }

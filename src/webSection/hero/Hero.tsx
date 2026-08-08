@@ -1,6 +1,7 @@
 import "./Hero.css";
 import heroImg from "../../assets/images/heroImg.png";
-import { FaReact, FaHtml5, FaCss3Alt, FaJs } from "react-icons/fa";
+// import { FaReact, FaHtml5, FaCss3Alt, FaJs } from "react-icons/fa";
+import { FaReact} from "react-icons/fa";
 import { SiNextdotjs, SiTypescript } from "react-icons/si";
 
 const Hero: React.FC = () => {
@@ -19,13 +20,14 @@ const Hero: React.FC = () => {
 
           <h1>Shubham</h1>
 
-          <h2>Frontend Developer</h2>
+          <h2>Frontend Developer & React Developer</h2>
 
           <p>
-            Passionate Frontend Developer with 2+ years of experience building
-            scalable enterprise applications using React, TypeScript, Redux
-            Toolkit and Next.js. Focused on crafting modern, responsive and
-            performance-oriented user experiences.
+            Frontend Developer based in Mumbai, India, with 2+ years of
+            experience building scalable and high-performance web applications
+            using React.js, Next.js, TypeScript and Redux Toolkit. Available for
+            freelance web development, frontend projects and professional
+            opportunities.
           </p>
 
           <div className="heroButtons">
@@ -96,7 +98,7 @@ const Hero: React.FC = () => {
 
           {/* TECH STACK */}
 
-          <div className="stackContainer">
+          {/* <div className="stackContainer">
             <div className="stackItem">
               <FaHtml5 />
             </div>
@@ -120,7 +122,7 @@ const Hero: React.FC = () => {
             <div className="stackItem">
               <SiTypescript />
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

@@ -41,7 +41,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 60px;
+  gap: 30px;
 }
 
 .heroContent {
@@ -52,15 +52,16 @@
 .heroBadge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
+  gap: 14px;
+  padding: 16px 40px;
   margin-bottom: 25px;
   border-radius: var(--radius-full);
   background: var(--bg-card);
   border: 1px solid var(--border);
-  color: var(--text-light);
+  color: #ffffff;
+  letter-spacing: 2px;
   backdrop-filter: blur(15px);
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .heroBadge span {
@@ -93,7 +94,7 @@
 }
 
 .heroContent p {
-  max-width: 580px;
+  max-width: 90%;
   color: var(--text-light);
 }
 

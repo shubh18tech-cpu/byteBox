@@ -5,7 +5,7 @@
   z-index: 999;
   background: color-mix(in srgb, var(--bg-primary) 75%, transparent);
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
+  /* border-bottom: 1px solid var(--border); */
   transition: var(--transition);
 }
 
@@ -19,7 +19,7 @@
 }
 
 .header__logo {
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: var(--fw-bold);
   color: var(--heading);
   letter-spacing: 1px;
@@ -39,7 +39,7 @@
 .header__nav a {
   position: relative;
   color: var(--heading);
-  font-size: 0.65rem;
+  font-size: 1rem;
   font-weight: var(--fw-medium);
   transition: var(--transition);
 }
@@ -64,11 +64,11 @@
 }
 
 .resumeBtn {
-  padding: 8px 18px;
+  padding: 12px 30px;
   border-radius: var(--radius-full);
   background: var(--secondary);
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: var(--fw-regular);
   transition: var(--transition);
 }

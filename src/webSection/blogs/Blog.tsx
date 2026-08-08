@@ -4,7 +4,7 @@ import { FaArrowRight } from "react-icons/fa";
 
 const Blog = () => {
   return (
-    <section className="blog-section">
+    <section className="blog-section" id="blog">
       <div className="container">
         <div className="blog-header">
           <div className="blogHeading">

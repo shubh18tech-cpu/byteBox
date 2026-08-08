@@ -4,7 +4,7 @@ import { testimonials } from "../../masters/testimonialData";
 
 const Testimonials = () => {
   return (
-    <section className="testimonial-section">
+    <section className="testimonial-section" id="testimonials">
       <div className="container">
         <div className="section-title">
           <span className="sectionBadge">Testimonials</span>

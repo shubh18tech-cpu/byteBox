@@ -131,7 +131,7 @@ const caseStudies: CaseStudy[] = [
 
 const CaseStudies: React.FC = () => {
   return (
-    <section className="caseStudies" id="caseStudies">
+    <section className="caseStudies" id="casestudies">
       <div className="caseContainer">
         {/* Heading */}
 

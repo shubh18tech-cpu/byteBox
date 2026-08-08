@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import "./Navbar.css";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { MdLightMode } from "react-icons/md";
-import { MdOutlineLightMode } from "react-icons/md";
+// import { MdLightMode } from "react-icons/md";
+// import { MdOutlineLightMode } from "react-icons/md";
 
 const Navbar: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
+  // const [theme, setTheme] = useState<"dark" | "light">(() => {
+  const [theme] = useState<"dark" | "light">(() => {
     const savedTheme = localStorage.getItem("theme");
     return savedTheme === "light" ? "light" : "dark";
   });
@@ -15,23 +16,21 @@ const Navbar: React.FC = () => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
+  // const toggleTheme = () => {
+  //   const newTheme = theme === "dark" ? "light" : "dark";
 
-    setTheme(newTheme);
-    localStorage.setItem("theme", newTheme);
-  };
-
-  // const navItems = [
-  //   "About",
-  //   "Experience",
-  //   "Projects",
-  //   "Case Studies",
-  //   "Technologies",
-  //   "Testimonials",
-  //   "Blog",
-  //   "Contact",
-  // ];
+  //   setTheme(newTheme);
+  //   localStorage.setItem("theme", newTheme);
+  // };
+  const navItems = [
+    { label: "About", id: "about" },
+    { label: "Experience", id: "experience" },
+    { label: "Projects", id: "projects" },
+    { label: "Case Studies", id: "casestudies" },
+    { label: "Technologies", id: "technologies" },
+    { label: "Testimonials", id: "testimonials" },
+    { label: "Contact", id: "contact" },
+  ];
 
   const downloadResume = () => {
     const link = document.createElement("a");
@@ -50,21 +49,16 @@ const Navbar: React.FC = () => {
         </a>
 
         <nav className={`header__nav ${menuOpen ? "active" : ""}`}>
-          {/* {navItems.map((item) => (
+          {navItems.map((item) => (
             <a
-              key={item}
-              href={`#${item.toLowerCase().replace(/\s/g, "-")}`}
+              key={item.id}
+              href={`#${item.id}`}
               onClick={() => setMenuOpen(false)}
             >
-              {item}
+              {item.label}
             </a>
-          ))} */}
+          ))}
 
-          <button className="themeBtn mobileTheme" onClick={toggleTheme}>
-            {theme === "dark" ? <MdOutlineLightMode /> : <MdLightMode />}
-          </button>
-
-          {/* <button className="resumeBtn mobileBtn">Resume</button> */}
           <button className="resumeBtn mobileBtn" onClick={downloadResume}>
             Resume
           </button>
