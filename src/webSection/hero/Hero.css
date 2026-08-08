@@ -192,10 +192,10 @@
 }
 
 .heroImage {
-  width: 330px;
-  height: 400px;
+  width: 430px;
+  height: 550px;
   object-fit: cover;
-  border-radius: 35px;
+  border-radius: 5px;
   transition: var(--transition);
 }
 
