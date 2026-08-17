@@ -21,8 +21,8 @@ const Home = () => {
         <Achievements />
         <Services />
         <Projects />
-        <CaseStudies />
         <TechStack />
+        <CaseStudies />
         <DevelopmentProcess />
         <Testimonials />
         {/* <Blog /> */}

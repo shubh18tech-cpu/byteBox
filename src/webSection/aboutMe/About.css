@@ -1,6 +1,7 @@
 .about {
   width: 100%;
   padding: 40px 0;
+  margin: 100px 0;
   background: var(--bg-primary);
 }
 
@@ -208,6 +209,10 @@
 
 
 @media (max-width: 1100px) {
+  .about {
+    margin: 50px 0;
+  }
+
   .aboutContainer {
     grid-template-columns: 1fr;
   }
@@ -223,7 +228,7 @@
 
 @media (max-width: 600px) {
   .about {
-    padding: 70px 0;
+    padding: 30px 0;
   }
 
   .aboutContainer {
