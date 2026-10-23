@@ -112,6 +112,8 @@ const projects: Project[] = [
 
 const navItems = ["Home", "Services", "Portfolio", "Testimonials", "Contact"];
 
+const CLIENT_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSffMMxt8PZzRbnViIdyqaxDuoNHb-WIcyp8Vk5ipXnvZB-6Vw/viewform";
+
 function ProjectPreview({ kind }: { kind: Project["kind"] }) {
   return (
     <div className={`project-preview preview-${kind}`} aria-hidden="true">
@@ -313,6 +315,7 @@ export default function Portfolio() {
               <a
                 className="button button-outline"
                 href="#contact"
+                // href={CLIENT_FORM_URL}
                 onClick={(e) => {
                   e.preventDefault();
                   goTo("Contact");
@@ -329,7 +332,7 @@ export default function Portfolio() {
                 <UserRound />
               </span>
               <div>
-                <b>2+</b>
+                <b>3+</b>
                 <small>Years Experience</small>
               </div>
             </div>
@@ -338,7 +341,7 @@ export default function Portfolio() {
                 <BriefcaseBusiness />
               </span>
               <div>
-                <b>20+</b>
+                <b>6+</b>
                 <small>Projects Completed</small>
               </div>
             </div>
@@ -633,7 +636,8 @@ export default function Portfolio() {
               </p>
               <a
                 className="button button-primary contact-main-button"
-                href="mailto:shubh18tech@gmail.com"
+                // href="mailto:shubh18tech@gmail.com"
+                href={CLIENT_FORM_URL}
               >
                 Let’s Talk <ArrowRight size={16} />
               </a>
@@ -670,7 +674,7 @@ export default function Portfolio() {
                 </span>
                 <span className="contact-info-text">
                   <small>Call me</small>
-                  <b>+91 91876 43210</b>
+                  <b>+91 735440 0317</b>
                 </span>
                 <ArrowRight className="contact-info-arrow" size={17} />
               </a>
@@ -727,7 +731,8 @@ export default function Portfolio() {
             </div>
             <a
               className="contact-cta-button"
-              href="mailto:shubh18tech@gmail.com"
+              // href="mailto:shubh18tech@gmail.com"
+              href={CLIENT_FORM_URL}
             >
               Start a Project <ArrowRight size={17} />
             </a>
@@ -854,9 +859,7 @@ export default function Portfolio() {
         </div>
 
         <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} Shubham. All rights reserved.
-          </p>
+          <p>© {new Date().getFullYear()} Shubham. All rights reserved.</p>
           {/* <span>
             Designed with <span className="footer-heart">♥</span> and built with
             care.
