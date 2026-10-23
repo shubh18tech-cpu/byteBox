@@ -17,9 +17,9 @@ import {
   X,
 } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa";
-import { FaGithub } from "react-icons/fa6";
+// import { FaGithub } from "react-icons/fa6";
 import { PiInstagramLogoFill } from "react-icons/pi";
-import { FaFacebookSquare } from "react-icons/fa";
+// import { FaFacebookSquare } from "react-icons/fa";
 
 import "./Main.css";
 
