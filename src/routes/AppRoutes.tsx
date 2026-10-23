@@ -16,18 +16,20 @@
 
 import { Routes, Route } from "react-router-dom";
 
-import Layout from "../layout/Layout";
+// import Layout from "../layout/Layout";
 
-import Home from "../pages/Home/Home";
-import AboutPage from "../webSection/aboutMe/AboutPage";
+import Main from "../pages/Home/Main";
+// import Home from "../pages/Home/Home";
+// import AboutPage from "../webSection/aboutMe/AboutPage";
 
 const AppRoutes = () => {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-
-        <Route path="/about" element={<AboutPage />} />
+      {/* <Route element={<Layout />}> */}
+      <Route>
+        <Route path="/" element={<Main />} />
+        {/* <Route path="/" element={<Home />} /> */}
+        {/* <Route path="/about" element={<AboutPage />} /> */}
       </Route>
     </Routes>
   );
