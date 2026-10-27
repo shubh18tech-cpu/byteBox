@@ -659,7 +659,8 @@ export default function Main() {
 
       <section className="sl-contact" id="contact">
         <div className="sl-contact-bg" aria-hidden="true" />
-        <div className="sl-contact-heading">
+
+        {/* <div className="sl-contact-heading">
           <div className="eyebrow">Get In Touch</div>
           <h2>
             Let’s Build Your Business’s
@@ -672,7 +673,45 @@ export default function Main() {
           </p>
         </div>
 
-        <div className="sl-contact-grid">
+        <div className="sl-contact-info">
+          <div className="sl-contact-item">
+            <span>✉</span>
+            <div>
+              <small>Email</small>
+              <strong>shubh18tech@gmail.com</strong>
+            </div>
+          </div>
+
+          <div className="sl-contact-item">
+            <span>⌕</span>
+            <div>
+              <small>Phone</small>
+              <strong>+91 73544 00137</strong>
+            </div>
+          </div>
+
+          <div className="sl-contact-item">
+            <span>⌖</span>
+            <div>
+              <small>Location</small>
+              <strong>Mumbai, Maharashtra</strong>
+            </div>
+          </div>
+        </div> */}
+        <div className="sl-contact-left">
+          <div className="sl-contact-heading">
+            <div className="eyebrow">Get In Touch</div>
+            <h2>
+              Let’s Build Your Business’s
+              <br />
+              Digital Presence.
+            </h2>
+            <p>
+              Have a project in mind? Fill out the form or reach out directly.
+              <br className="sl-desktop" /> I’d love to hear from you!
+            </p>
+          </div>
+
           <div className="sl-contact-info">
             <div className="sl-contact-item">
               <span>✉</span>
@@ -698,90 +737,175 @@ export default function Main() {
               </div>
             </div>
           </div>
+        </div>
 
+        <div className="sl-contact-grid">
+          {/* <div className="sl-contact-info">
+            <div className="sl-contact-item">
+              <span>✉</span>
+              <div>
+                <small>Email</small>
+                <strong>shubh18tech@gmail.com</strong>
+              </div>
+            </div>
+
+            <div className="sl-contact-item">
+              <span>⌕</span>
+              <div>
+                <small>Phone</small>
+                <strong>+91 73544 00137</strong>
+              </div>
+            </div>
+
+            <div className="sl-contact-item">
+              <span>⌖</span>
+              <div>
+                <small>Location</small>
+                <strong>Mumbai, Maharashtra</strong>
+              </div>
+            </div>
+          </div> */}
           <form
             className="sl-form"
             onSubmit={(e) => {
               e.preventDefault();
 
               const form = e.currentTarget;
-              const name = (form.elements.namedItem("name") as HTMLInputElement)
-                .value;
-              const email = (
-                form.elements.namedItem("email") as HTMLInputElement
-              ).value;
-              const project = (
-                form.elements.namedItem("project") as HTMLSelectElement
-              ).value;
-              const message = (
-                form.elements.namedItem("message") as HTMLTextAreaElement
-              ).value;
+              const formData = new FormData(form);
+
+              const name = String(formData.get("name") || "").trim();
+              const email = String(formData.get("email") || "").trim();
+              const phone = String(formData.get("phone") || "").trim();
+              const business = String(formData.get("business") || "").trim();
+              const project = String(
+                formData.get("project") || "Not specified",
+              );
+              const budget = String(formData.get("budget") || "Not specified");
+              const message = String(formData.get("message") || "").trim();
+
+              const subject = "New Website Project Inquiry";
+
+              const body = [
+                "Hello Shubham,",
+                "",
+                "I am interested in your website development services.",
+                "",
+                `Name: ${name}`,
+                `Email: ${email}`,
+                `WhatsApp / Phone: ${phone}`,
+                `Business Name: ${business || "Not provided"}`,
+                `Website Service: ${project}`,
+                `Project Budget: ${budget}`,
+                "",
+                "Project Details:",
+                message,
+              ].join("\n");
 
               window.location.href = `mailto:shubh18tech@gmail.com?subject=${encodeURIComponent(
-                "Website project enquiry",
-              )}&body=${encodeURIComponent(
-                `Name: ${name}\nEmail: ${email}\nProject Type: ${project}\nMessage: ${message}`,
-              )}`;
+                subject,
+              )}&body=${encodeURIComponent(body)}`;
             }}
           >
             <div className="sl-form-row">
               <label>
                 <span>
-                  Your Name <b>*</b>
+                  Full Name <b>*</b>
                 </span>
                 <input
                   name="name"
                   type="text"
-                  placeholder="Enter your name"
+                  placeholder="Enter your full name"
+                  autoComplete="name"
                   required
                 />
               </label>
 
               <label>
                 <span>
-                  Your Email <b>*</b>
+                  WhatsApp / Phone <b>*</b>
                 </span>
                 <input
-                  name="email"
-                  type="email"
-                  placeholder="Enter your email"
+                  name="phone"
+                  type="tel"
+                  placeholder="Enter your phone number"
+                  autoComplete="tel"
                   required
                 />
               </label>
             </div>
 
-            <label>
-              <span>Project Type</span>
-              <select name="project" defaultValue="">
-                <option value="" disabled>
-                  Select service
-                </option>
-                <option>Business Brochure Website</option>
-                <option>Professional Website</option>
-                <option>Portfolio Website</option>
-                <option>Landing Page</option>
-                <option>Other</option>
-              </select>
-            </label>
+            <div className="sl-form-row">
+              <label>
+                <span>Email Address</span>
+                <input
+                  name="email"
+                  type="email"
+                  placeholder="Enter your email"
+                  autoComplete="email"
+                />
+              </label>
+
+              <label>
+                <span>Business Name</span>
+                <input
+                  name="business"
+                  type="text"
+                  placeholder="Your business name"
+                  autoComplete="organization"
+                />
+              </label>
+            </div>
+
+            <div className="sl-form-row">
+              <label>
+                <span>Project Budget</span>
+                <select name="budget" defaultValue="">
+                  <option value="" disabled>
+                    Select your budget
+                  </option>
+                  <option>Under ₹2,000</option>
+                  <option>₹2,000–₹5,000</option>
+                  <option>₹5,000–₹10,000</option>
+                  <option>₹10,000+</option>
+                  <option>Need guidance</option>
+                </select>
+              </label>
+              <label>
+                <span>
+                  Website Service <b>*</b>
+                </span>
+                <select name="project" defaultValue="" required>
+                  <option value="" disabled>
+                    Select a service
+                  </option>
+                  <option>Business Brochure Website</option>
+                  <option>Professional Business Website</option>
+                  <option>Portfolio Website</option>
+                  <option>Landing Page</option>
+                  <option>Website Redesign</option>
+                  <option>Other / Not Sure Yet</option>
+                </select>
+              </label>
+            </div>
 
             <label>
               <span>
-                Your Message <b>*</b>
+                Project Details <b>*</b>
               </span>
               <textarea
                 name="message"
-                placeholder="Tell me about your project..."
-                rows={3}
+                placeholder="Tell me about your business, the website you need, and any specific requirements..."
+                rows={4}
                 required
               />
             </label>
 
             <button className="sl-button sl-submit" type="submit">
-              Send Message <span>→</span>
+              Send Inquiry <span>→</span>
             </button>
 
             <small className="sl-response-note">
-              I usually respond within 24 hours.
+              Your email app will open with your inquiry ready to send.
             </small>
           </form>
         </div>
