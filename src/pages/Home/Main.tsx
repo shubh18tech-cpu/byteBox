@@ -10,6 +10,11 @@ import FitnessYoga from "../../assets/images/FitnessYoga.png";
 import BoutiqueDesign from "../../assets/images/BoutiqueDesign.png";
 import PropertyDealer from "../../assets/images/PropertyDesign.png";
 
+import heroPic from "../../assets/images/heroPic.png";
+import rocketImage from "../../assets/images/Rocket Launch Bursting from Laptop.png";
+import footerImg from "../../assets/images/footerImg.jpg";
+import logo from "../../assets/images/logo.png";
+
 type IconName =
   | "building"
   | "image"
@@ -244,19 +249,16 @@ const reviews = [
   {
     name: "Priya Sharma",
     role: "Makeup Artist",
-    image: "review-priya.jpg",
     text: "Shubham created a beautiful website for my makeup studio. The design is clean, professional and exactly what I wanted. Highly recommended!",
   },
   {
     name: "Rohit Verma",
     role: "Fitness Trainer",
-    image: "review-rohit.jpg",
     text: "Very professional and easy to work with. The website looks amazing and has really helped me get more clients. Great work!",
   },
   {
     name: "Neha Patel",
     role: "Interior Designer",
-    image: "review-neha.jpg",
     text: "The website perfectly represents my work and brand. The process was smooth and the support after delivery is also excellent.",
   },
 ];
@@ -280,7 +282,7 @@ export default function Main() {
     <main className="shubham-site" id="home">
       <header className="site-header">
         <div className="header-site-logo">
-          <img src="/src/assets/images/logo.png" alt="" />
+          <img src={logo} alt="Shubham" />
         </div>
         <nav
           className={`main-nav${menuOpen ? " is-open" : ""}`}
@@ -386,7 +388,7 @@ export default function Main() {
             Online 24/7 <span>↶</span>
           </div>
           <img
-            src="/src/assets/images/heroPic.png"
+            src={heroPic}
             alt="Business website shown on desktop and mobile devices"
           />
         </div>
@@ -433,37 +435,37 @@ export default function Main() {
           </a>
         </div>
         <div className="project-grid">
-  {projects.map((project) => (
-    <article className="project-card" key={project.title}>
-      <img
-        className="project-image"
-        src={project.image}
-        alt={`${project.title} website preview`}
-      />
+          {projects.map((project) => (
+            <article className="project-card" key={project.title}>
+              <img
+                className="project-image"
+                src={project.image}
+                alt={`${project.title} website preview`}
+              />
 
-      <h3>{project.title}</h3>
+              <h3>{project.title}</h3>
 
-      <div className="tag-row">
-        <div>
-          {project.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
+              <div className="tag-row">
+                <div>
+                  {project.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+
+                <div className="project-actions">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="small-button dark-button"
+                  >
+                    Live Preview
+                  </a>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
-
-        <div className="project-actions">
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="small-button dark-button"
-          >
-            Live Preview
-          </a>
-        </div>
-      </div>
-    </article>
-  ))}
-</div>
       </section>
 
       <section className="sl-styles">
@@ -524,81 +526,82 @@ export default function Main() {
           <span>— Shubham</span>
         </p>
       </section>
-      
-<section className="business-band" id="why-us">
-  <div className="business-copy">
-    <SectionLabel>More Than Just a Website</SectionLabel>
 
-    <h2>
-      More Than a Website.
-      <br />
-      Your Business Deserves
-      <br />
-      Its Own Digital Space.
-    </h2>
+      <section className="business-band" id="why-us">
+        <div className="business-copy">
+          <SectionLabel>More Than Just a Website</SectionLabel>
 
-    <p>
-      Your website is more than just a link. It’s your business’s digital
-      brochure — bringing your services, portfolio, business details and
-      contact options together in one professional place, 24/7.
-    </p>
+          <h2>
+            More Than a Website.
+            <br />
+            Your Business Deserves
+            <br />
+            Its Own Digital Space.
+          </h2>
 
-    <a className="button button-purple business-cta" href="#contact">
-      Get Your Website <span>→</span>
-    </a>
+          <p>
+            Your website is more than just a link. It’s your business’s digital
+            brochure — bringing your services, portfolio, business details and
+            contact options together in one professional place, 24/7.
+          </p>
 
-    <div className="business-image-wrap">
-      <div className="business-image-glow"></div>
-      <img
-        src="/src/assets/images/Rocket Launch Bursting from Laptop.png"
-        alt="Rocket launching from a laptop, representing business growth online"
-      />
-      <div className="business-image-badge">
-        <span className="business-badge-dot"></span>
-        Your Business. Your Website.
-      </div>
-    </div>
-  </div>
+          <a className="button button-purple business-cta" href="#contact">
+            Get Your Website <span>→</span>
+          </a>
 
-  <div className="business-benefits-panel">
-    <div className="benefits-heading">
-      <span className="benefits-kicker">WHY YOUR BUSINESS NEEDS ONE</span>
-      <h3>A Better Way to Present Your Business</h3>
-      <p>
-        Everything your potential customers need, in one easy-to-access place.
-      </p>
-    </div>
-
-    <div className="benefit-list">
-      {benefits.map((benefit, index) => (
-        <div className="benefit" key={benefit.title}>
-          <div className="benefit-number">
-            {String(index + 1).padStart(2, "0")}
+          <div className="business-image-wrap">
+            <div className="business-image-glow"></div>
+            <img
+              src={rocketImage}
+              alt="Rocket launching from a laptop, representing business growth online"
+            />
+            <div className="business-image-badge">
+              <span className="business-badge-dot"></span>
+              Your Business. Your Website.
+            </div>
           </div>
-
-          <div className="icon-bubble">
-            <Icon name={benefit.icon} />
-          </div>
-
-          <div className="benefit-content">
-            <h3>{benefit.title}</h3>
-            <p>{benefit.text}</p>
-          </div>
-
-          <span className="benefit-arrow">↗</span>
         </div>
-      ))}
-    </div>
 
-    <div className="benefits-footer">
-      <span className="benefits-footer-icon">✦</span>
-      <p>
-        <strong>Your business, all in one place.</strong>
-        <span>Professional. Accessible. Yours.</span>
-      </p>
-    </div>
-  </div>
-</section>
+        <div className="business-benefits-panel">
+          <div className="benefits-heading">
+            <span className="benefits-kicker">WHY YOUR BUSINESS NEEDS ONE</span>
+            <h3>A Better Way to Present Your Business</h3>
+            <p>
+              Everything your potential customers need, in one easy-to-access
+              place.
+            </p>
+          </div>
+
+          <div className="benefit-list">
+            {benefits.map((benefit, index) => (
+              <div className="benefit" key={benefit.title}>
+                <div className="benefit-number">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+
+                <div className="icon-bubble">
+                  <Icon name={benefit.icon} />
+                </div>
+
+                <div className="benefit-content">
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.text}</p>
+                </div>
+
+                <span className="benefit-arrow">↗</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="benefits-footer">
+            <span className="benefits-footer-icon">✦</span>
+            <p>
+              <strong>Your business, all in one place.</strong>
+              <span>Professional. Accessible. Yours.</span>
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="section pricing-section" id="pricing">
         <div className="section-heading">
@@ -647,12 +650,9 @@ export default function Main() {
         </div>
       </section>
 
-      {/* <section className="sl-contact" id="contact">
+      <section className="sl-contact" id="contact">
+        <div className="sl-contact-bg" aria-hidden="true" />
         <div className="sl-contact-heading">
-          <img
-            src="/src/assets/images/contact-section-bg.jpg"
-            alt="Laptop, plant and coffee on a desk"
-          />
           <div className="sl-eyebrow">Get In Touch</div>
           <h2>
             Let’s Build Your Business’s
@@ -664,6 +664,7 @@ export default function Main() {
             <br className="sl-desktop" /> I’d love to hear from you!
           </p>
         </div>
+
         <div className="sl-contact-grid">
           <div className="sl-contact-info">
             <div className="sl-contact-item">
@@ -673,6 +674,7 @@ export default function Main() {
                 <strong>shubh18tech@gmail.com</strong>
               </div>
             </div>
+
             <div className="sl-contact-item">
               <span>⌕</span>
               <div>
@@ -680,6 +682,7 @@ export default function Main() {
                 <strong>+91 73544 00137</strong>
               </div>
             </div>
+
             <div className="sl-contact-item">
               <span>⌖</span>
               <div>
@@ -688,20 +691,49 @@ export default function Main() {
               </div>
             </div>
           </div>
+
           <form
             className="sl-form"
             onSubmit={(e) => {
               e.preventDefault();
-              window.location.href = `mailto:shubhi1tech@gmail.com?subject=${encodeURIComponent("Website project enquiry")}&body=${encodeURIComponent(`Name: ${(e.currentTarget.elements.namedItem("name") as HTMLInputElement).value}\nEmail: ${(e.currentTarget.elements.namedItem("email") as HTMLInputElement).value}\nProject Type: ${(e.currentTarget.elements.namedItem("project") as HTMLSelectElement).value}\nMessage: ${(e.currentTarget.elements.namedItem("message") as HTMLTextAreaElement).value}`)}`;
+
+              const form = e.currentTarget;
+              const name = (form.elements.namedItem("name") as HTMLInputElement)
+                .value;
+              const email = (
+                form.elements.namedItem("email") as HTMLInputElement
+              ).value;
+              const project = (
+                form.elements.namedItem("project") as HTMLSelectElement
+              ).value;
+              const message = (
+                form.elements.namedItem("message") as HTMLTextAreaElement
+              ).value;
+
+              window.location.href = `mailto:shubh18tech@gmail.com?subject=${encodeURIComponent(
+                "Website project enquiry",
+              )}&body=${encodeURIComponent(
+                `Name: ${name}\nEmail: ${email}\nProject Type: ${project}\nMessage: ${message}`,
+              )}`;
             }}
           >
             <div className="sl-form-row">
               <label>
-                Your Name <b>*</b>
-                <input name="name" placeholder="Enter your name" required />
+                <span>
+                  Your Name <b>*</b>
+                </span>
+                <input
+                  name="name"
+                  type="text"
+                  placeholder="Enter your name"
+                  required
+                />
               </label>
+
               <label>
-                Your Email <b>*</b>
+                <span>
+                  Your Email <b>*</b>
+                </span>
                 <input
                   name="email"
                   type="email"
@@ -710,8 +742,9 @@ export default function Main() {
                 />
               </label>
             </div>
+
             <label>
-              Project Type
+              <span>Project Type</span>
               <select name="project" defaultValue="">
                 <option value="" disabled>
                   Select service
@@ -722,8 +755,11 @@ export default function Main() {
                 <option>Other</option>
               </select>
             </label>
+
             <label>
-              Your Message <b>*</b>
+              <span>
+                Your Message <b>*</b>
+              </span>
               <textarea
                 name="message"
                 placeholder="Tell me about your project..."
@@ -731,148 +767,17 @@ export default function Main() {
                 required
               />
             </label>
+
             <button className="sl-button sl-submit" type="submit">
               Send Message <span>→</span>
             </button>
+
             <small className="sl-response-note">
               I usually respond within 24 hours.
             </small>
           </form>
         </div>
-      </section> */}
-
-<section className="sl-contact" id="contact">
-  <div className="sl-contact-bg" aria-hidden="true" />
-  <div className="sl-contact-heading">
-    <div className="sl-eyebrow">Get In Touch</div>
-    <h2>
-      Let’s Build Your Business’s
-      <br />
-      Digital Presence.
-    </h2>
-    <p>
-      Have a project in mind? Fill out the form or reach out directly.
-      <br className="sl-desktop" /> I’d love to hear from you!
-    </p>
-  </div>
-
- 
-<div className="sl-contact-grid">
-  <div className="sl-contact-info">
-    <div className="sl-contact-item">
-      <span>✉</span>
-      <div>
-        <small>Email</small>
-        <strong>shubh18tech@gmail.com</strong>
-      </div>
-    </div>
-
-    <div className="sl-contact-item">
-      <span>⌕</span>
-      <div>
-        <small>Phone</small>
-        <strong>+91 73544 00137</strong>
-      </div>
-    </div>
-
-    <div className="sl-contact-item">
-      <span>⌖</span>
-      <div>
-        <small>Location</small>
-        <strong>Mumbai, Maharashtra</strong>
-      </div>
-    </div>
-  </div>
-
-  <form
-    className="sl-form"
-    onSubmit={(e) => {
-      e.preventDefault();
-
-      const form = e.currentTarget;
-      const name = (
-        form.elements.namedItem("name") as HTMLInputElement
-      ).value;
-      const email = (
-        form.elements.namedItem("email") as HTMLInputElement
-      ).value;
-      const project = (
-        form.elements.namedItem("project") as HTMLSelectElement
-      ).value;
-      const message = (
-        form.elements.namedItem("message") as HTMLTextAreaElement
-      ).value;
-
-      window.location.href = `mailto:shubh18tech@gmail.com?subject=${encodeURIComponent(
-        "Website project enquiry"
-      )}&body=${encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nProject Type: ${project}\nMessage: ${message}`
-      )}`;
-    }}
-  >
-    <div className="sl-form-row">
-      <label>
-        <span>
-          Your Name <b>*</b>
-        </span>
-        <input
-          name="name"
-          type="text"
-          placeholder="Enter your name"
-          required
-        />
-      </label>
-
-      <label>
-        <span>
-          Your Email <b>*</b>
-        </span>
-        <input
-          name="email"
-          type="email"
-          placeholder="Enter your email"
-          required
-        />
-      </label>
-    </div>
-
-    <label>
-      <span>Project Type</span>
-      <select name="project" defaultValue="">
-        <option value="" disabled>
-          Select service
-        </option>
-        <option>Business Brochure Website</option>
-        <option>Professional Website</option>
-        <option>Portfolio Website</option>
-        <option>Other</option>
-      </select>
-    </label>
-
-    <label>
-      <span>
-        Your Message <b>*</b>
-      </span>
-      <textarea
-        name="message"
-        placeholder="Tell me about your project..."
-        rows={3}
-        required
-      />
-    </label>
-
-    <button className="sl-button sl-submit" type="submit">
-      Send Message <span>→</span>
-    </button>
-
-    <small className="sl-response-note">
-      I usually respond within 24 hours.
-    </small>
-  </form>
-</div>
-
-</section>
-
+      </section>
 
       <section className="section reviews-section" id="reviews">
         <div className="section-heading">
@@ -892,7 +797,7 @@ export default function Main() {
           {reviews.map((review) => (
             <article className="review-card" key={review.name}>
               <div className="review-person">
-                <img src={`/assets/${review.image}`} alt="" />
+                {/* <img src={`/assets/${review.image}`} alt="" /> */}
                 <div>
                   <h3>{review.name}</h3>
                   <p>{review.role}</p>
@@ -907,10 +812,7 @@ export default function Main() {
 
       <footer className="sl-footer">
         <div className="sl-footer-hero">
-          <img
-            src="/src/assets/images/footerImg.jpg"
-            alt="Laptop, plant and coffee on a desk"
-          />
+          <img src={footerImg} alt="Laptop, plant and coffee on a desk" />
           <div className="sl-footer-hero-copy">
             <h2>
               Ready to Get Your
@@ -926,7 +828,7 @@ export default function Main() {
         <div className="sl-footer-bottom">
           <div className="sl-brand">
             <span className="sl-footer-logo">
-              <img src="/src/assets/images/logo.png" alt="" />
+              <img src={logo} alt="Shubham" />
             </span>{" "}
             <p>Clean Websites. Stronger Businesses.</p>
           </div>
