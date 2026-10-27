@@ -2,6 +2,7 @@ import "./Main.css";
 import React from "react";
 import { BiLogoInstagramAlt } from "react-icons/bi";
 import { FaLinkedin } from "react-icons/fa";
+import { useEffect, useState } from "react";
 
 import MakeOver from "../../assets/images/MakeOver.png";
 import InteriorDesign from "../../assets/images/InteriorDesign.png";
@@ -277,6 +278,24 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 
 export default function Main() {
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const handlePageShow = () => {
+      if (sessionStorage.getItem("sl-contact-form-submitted") === "true") {
+        const form = document.querySelector<HTMLFormElement>(".sl-form");
+        form?.reset();
+        setIsSubmitting(false);
+        sessionStorage.removeItem("sl-contact-form-submitted");
+      }
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, []);
 
   return (
     <main className="shubham-site" id="home">
@@ -659,45 +678,6 @@ export default function Main() {
 
       <section className="sl-contact" id="contact">
         <div className="sl-contact-bg" aria-hidden="true" />
-
-        {/* <div className="sl-contact-heading">
-          <div className="eyebrow">Get In Touch</div>
-          <h2>
-            Let’s Build Your Business’s
-            <br />
-            Digital Presence.
-          </h2>
-          <p>
-            Have a project in mind? Fill out the form or reach out directly.
-            <br className="sl-desktop" /> I’d love to hear from you!
-          </p>
-        </div>
-
-        <div className="sl-contact-info">
-          <div className="sl-contact-item">
-            <span>✉</span>
-            <div>
-              <small>Email</small>
-              <strong>shubh18tech@gmail.com</strong>
-            </div>
-          </div>
-
-          <div className="sl-contact-item">
-            <span>⌕</span>
-            <div>
-              <small>Phone</small>
-              <strong>+91 73544 00137</strong>
-            </div>
-          </div>
-
-          <div className="sl-contact-item">
-            <span>⌖</span>
-            <div>
-              <small>Location</small>
-              <strong>Mumbai, Maharashtra</strong>
-            </div>
-          </div>
-        </div> */}
         <div className="sl-contact-left">
           <div className="sl-contact-heading">
             <div className="eyebrow">Get In Touch</div>
@@ -740,35 +720,50 @@ export default function Main() {
         </div>
 
         <div className="sl-contact-grid">
-          {/* <div className="sl-contact-info">
-            <div className="sl-contact-item">
-              <span>✉</span>
-              <div>
-                <small>Email</small>
-                <strong>shubh18tech@gmail.com</strong>
-              </div>
-            </div>
-
-            <div className="sl-contact-item">
-              <span>⌕</span>
-              <div>
-                <small>Phone</small>
-                <strong>+91 73544 00137</strong>
-              </div>
-            </div>
-
-            <div className="sl-contact-item">
-              <span>⌖</span>
-              <div>
-                <small>Location</small>
-                <strong>Mumbai, Maharashtra</strong>
-              </div>
-            </div>
-          </div> */}
           <form
             className="sl-form"
+            // onSubmit={(e) => {
+            //   e.preventDefault();
+
+            //   const form = e.currentTarget;
+            //   const formData = new FormData(form);
+
+            //   const name = String(formData.get("name") || "").trim();
+            //   const email = String(formData.get("email") || "").trim();
+            //   const phone = String(formData.get("phone") || "").trim();
+            //   const business = String(formData.get("business") || "").trim();
+            //   const project = String(
+            //     formData.get("project") || "Not specified",
+            //   );
+            //   const budget = String(formData.get("budget") || "Not specified");
+            //   const message = String(formData.get("message") || "").trim();
+
+            //   const subject = "New Website Project Inquiry";
+
+            //   const body = [
+            //     "Hello Shubham,",
+            //     "",
+            //     "I am interested in your website development services.",
+            //     "",
+            //     `Name: ${name}`,
+            //     `Email: ${email}`,
+            //     `WhatsApp / Phone: ${phone}`,
+            //     `Business Name: ${business || "Not provided"}`,
+            //     `Website Service: ${project}`,
+            //     `Project Budget: ${budget}`,
+            //     "",
+            //     "Project Details:",
+            //     message,
+            //   ].join("\n");
+
+            //   window.location.href = `mailto:shubh18tech@gmail.com?subject=${encodeURIComponent(
+            //     subject,
+            //   )}&body=${encodeURIComponent(body)}`;
+            // }}
             onSubmit={(e) => {
               e.preventDefault();
+
+              if (isSubmitting) return;
 
               const form = e.currentTarget;
               const formData = new FormData(form);
@@ -791,7 +786,7 @@ export default function Main() {
                 "I am interested in your website development services.",
                 "",
                 `Name: ${name}`,
-                `Email: ${email}`,
+                `Email: ${email || "Not provided"}`,
                 `WhatsApp / Phone: ${phone}`,
                 `Business Name: ${business || "Not provided"}`,
                 `Website Service: ${project}`,
@@ -800,6 +795,11 @@ export default function Main() {
                 "Project Details:",
                 message,
               ].join("\n");
+
+              setIsSubmitting(true);
+
+              sessionStorage.setItem("sl-contact-form-submitted", "true");
+              form.reset();
 
               window.location.href = `mailto:shubh18tech@gmail.com?subject=${encodeURIComponent(
                 subject,
@@ -829,6 +829,14 @@ export default function Main() {
                   type="tel"
                   placeholder="Enter your phone number"
                   autoComplete="tel"
+                  inputMode="numeric"
+                  pattern="[0-9]{1,12}"
+                  maxLength={12}
+                  onInput={(e) => {
+                    e.currentTarget.value = e.currentTarget.value
+                      .replace(/[^0-9]/g, "")
+                      .slice(0, 12);
+                  }}
                   required
                 />
               </label>
@@ -900,8 +908,21 @@ export default function Main() {
               />
             </label>
 
-            <button className="sl-button sl-submit" type="submit">
+            {/* <button className="sl-button sl-submit" type="submit">
               Send Inquiry <span>→</span>
+            </button> */}
+            <button
+              className="sl-button sl-submit"
+              type="submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <span className="sl-loader" aria-label="Sending inquiry" />
+              ) : (
+                <>
+                  Send Inquiry <span>→</span>
+                </>
+              )}
             </button>
 
             <small className="sl-response-note">
@@ -941,109 +962,6 @@ export default function Main() {
           ))}
         </div>
       </section>
-
-      {/* <footer className="sl-footer">
-        <div className="sl-footer-hero">
-          <img src={footerImg} alt="Laptop, plant and coffee on a desk" />
-          <div className="sl-footer-hero-copy">
-            <h2>
-              Ready to Get Your
-              <br />
-              Business Online?
-            </h2>
-            <p>Let’s turn your ideas into a professional website.</p>
-            <a className="sl-button" href="#sl-contact">
-              Get Started <span>→</span>
-            </a>
-          </div>
-        </div>
-        <div className="sl-footer-bottom">
-          <div className="sl-brand">
-            <span className="sl-footer-logo">
-              <img src={logo} alt="Shubham" />
-            </span>{" "}
-            <p>Clean Websites. Stronger Businesses.</p>
-          </div>
-          <div className="sl-footer-links">
-            <h4>Quick Links</h4>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#why-us">Why Website?</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#reviews">Reviews</a>
-            <a href="#contact">Contact</a>
-          </div>
-          <div className="sl-footer-links">
-            <h4>Services</h4>
-            <a href="#sl-contact">Business Website</a>
-            <a href="#sl-contact">Portfolio Website</a>
-            <a href="#sl-contact">Landing Page</a>
-            <a href="#sl-contact">Personal Brand Website</a>
-            <a href="#sl-contact">Small Business Website</a>
-          </div>
-           <div className="sl-footer-links">
-            <h4>Pricing</h4>
-            <a href="#pricing">Basic Starting at 999/-</a>
-            <a href="#pricing">Standard Starting at 2999/-</a>
-            <a href="#pricing">Premium Starting at 6799/-</a>
-          </div>
-          <div className="sl-social">
-            <h4>Follow Me</h4>
-            <div>
-              <a
-                href="https://www.instagram.com/shubhamk.online?rpxt=MXVzajlmbW96MDNmbA=="
-                aria-label="Instagram"
-              >
-                <BiLogoInstagramAlt size={18} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shubhamkonline"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin size={18} />
-              </a>
-            </div>
-          </div>
-          <small className="sl-copyright">
-            © 2025 Shubham. All rights reserved.
-          </small>
-        </div>
-
-        <div className="sl-footer-bottom">
-          <div className="sl-brand">
-            <span className="sl-footer-logo">
-              <img src={logo} alt="Shubham" />
-            </span>
-            <p>Clean Websites. Stronger Businesses.</p>
-          </div>
-
-          <div className="sl-social">
-            <h4>Follow Me</h4>
-            <div>
-              <a
-                href="https://www.instagram.com/shubhamk.online"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-              >
-                <BiLogoInstagramAlt size={18} />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/shubhamkonline"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedin size={18} />
-              </a>
-            </div>
-          </div>
-
-          <small className="sl-copyright">
-            © 2025 Shubham. All rights reserved.
-          </small>
-        </div>
-      </footer> */}
 
       <footer className="sl-footer">
         <img
