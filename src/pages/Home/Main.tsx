@@ -247,19 +247,19 @@ const plans = [
 
 const reviews = [
   {
-    name: "Priya Sharma",
+    name: "Ankita Pawar",
     role: "Makeup Artist",
-    text: "Shubham created a beautiful website for my makeup studio. The design is clean, professional and exactly what I wanted. Highly recommended!",
+    text: "I wanted a website that could showcase my makeup work and help people understand my services. Shubham understood my requirements and created a beautiful, professional-looking website. The design is clean, my work is presented really well, and the overall experience was smooth from start to finish.",
   },
   {
-    name: "Rohit Verma",
+    name: "Amol More",
     role: "Fitness Trainer",
-    text: "Very professional and easy to work with. The website looks amazing and has really helped me get more clients. Great work!",
+    text: "Working with Shubham was a great experience. I needed a website where I could present my fitness services, training details, and contact information in one place. He understood what I was looking for and created a modern, easy-to-use design. Communication was smooth throughout the process, and the final website turned out really well.",
   },
   {
-    name: "Neha Patel",
+    name: "Sagar Nilakh",
     role: "Interior Designer",
-    text: "The website perfectly represents my work and brand. The process was smooth and the support after delivery is also excellent.",
+    text: "Having a professional website to showcase my interior design projects was important for my business. Shubham created a clean and elegant design that presents my work beautifully and matches my brand's style. He listened to my suggestions, made the process easy, and delivered a website that I'm happy to share with potential clients.",
   },
 ];
 
@@ -289,9 +289,6 @@ export default function Main() {
           id="main-navigation"
           aria-label="Main navigation"
         >
-          {/* <a className="active" href="#home" onClick={() => setMenuOpen(false)}>
-            Home
-          </a> */}
           <a href="#services" onClick={() => setMenuOpen(false)}>
             Services
           </a>
@@ -469,19 +466,29 @@ export default function Main() {
       </section>
 
       <section className="sl-styles">
-        <div className="sl-eyebrow sl-eyebrow-dark">
-          Two Ways to Bring Your Business Online
+        <div className="sl-headTitle">
+          <div>
+            <div className="sl-eyebrow sl-eyebrow-dark">
+              Two Ways to Bring Your Business Online
+            </div>
+            <h2>
+              Choose the Style That
+              <br />
+              Fits Your Business.
+            </h2>
+            <p className="sl-styles-intro">
+              Whether you want a simple and elegant brochure look or a
+              <br className="sl-desktop" /> full professional website, I’ve got
+              you covered.
+            </p>
+          </div>
+          <p className="sl-quote">
+            “It’s not just a website, it’s your business — online.”
+            <br />
+            <span>— Shubham</span>
+          </p>
         </div>
-        <h2>
-          Choose the Style That
-          <br />
-          Fits Your Business.
-        </h2>
-        <p className="sl-styles-intro">
-          Whether you want a simple and elegant brochure look or a
-          <br className="sl-desktop" /> full professional website, I’ve got you
-          covered.
-        </p>
+
         <div className="sl-style-cards">
           <article className="sl-style-card sl-style-card-light">
             <span className="sl-card-icon">▣</span>
@@ -497,7 +504,7 @@ export default function Main() {
               <li>Perfect for small businesses,</li>
               <li>freelancers and professionals.</li>
             </ul>
-            <a className="sl-button" href="#sl-contact">
+            <a className="sl-button" href="#portfolio">
               Explore Templates <span>→</span>
             </a>
           </article>
@@ -515,16 +522,16 @@ export default function Main() {
               <li>Best for established businesses</li>
               <li>and growing brands.</li>
             </ul>
-            <a className="sl-button" href="#sl-contact">
+            <a className="sl-button" href="#portfolio">
               Explore Templates <span>→</span>
             </a>
           </article>
         </div>
-        <p className="sl-quote">
+        {/* <p className="sl-quote">
           “It’s not just a website, it’s your business — online.”
           <br />
           <span>— Shubham</span>
-        </p>
+        </p> */}
       </section>
 
       <section className="business-band" id="why-us">
@@ -653,7 +660,7 @@ export default function Main() {
       <section className="sl-contact" id="contact">
         <div className="sl-contact-bg" aria-hidden="true" />
         <div className="sl-contact-heading">
-          <div className="sl-eyebrow">Get In Touch</div>
+          <div className="eyebrow">Get In Touch</div>
           <h2>
             Let’s Build Your Business’s
             <br />
@@ -752,6 +759,7 @@ export default function Main() {
                 <option>Business Brochure Website</option>
                 <option>Professional Website</option>
                 <option>Portfolio Website</option>
+                <option>Landing Page</option>
                 <option>Other</option>
               </select>
             </label>
@@ -810,7 +818,7 @@ export default function Main() {
         </div>
       </section>
 
-      <footer className="sl-footer">
+      {/* <footer className="sl-footer">
         <div className="sl-footer-hero">
           <img src={footerImg} alt="Laptop, plant and coffee on a desk" />
           <div className="sl-footer-hero-copy">
@@ -849,6 +857,12 @@ export default function Main() {
             <a href="#sl-contact">Personal Brand Website</a>
             <a href="#sl-contact">Small Business Website</a>
           </div>
+           <div className="sl-footer-links">
+            <h4>Pricing</h4>
+            <a href="#pricing">Basic Starting at 999/-</a>
+            <a href="#pricing">Standard Starting at 2999/-</a>
+            <a href="#pricing">Premium Starting at 6799/-</a>
+          </div>
           <div className="sl-social">
             <h4>Follow Me</h4>
             <div>
@@ -869,6 +883,89 @@ export default function Main() {
           <small className="sl-copyright">
             © 2025 Shubham. All rights reserved.
           </small>
+        </div>
+
+        <div className="sl-footer-bottom">
+          <div className="sl-brand">
+            <span className="sl-footer-logo">
+              <img src={logo} alt="Shubham" />
+            </span>
+            <p>Clean Websites. Stronger Businesses.</p>
+          </div>
+
+          <div className="sl-social">
+            <h4>Follow Me</h4>
+            <div>
+              <a
+                href="https://www.instagram.com/shubhamk.online"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+              >
+                <BiLogoInstagramAlt size={18} />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/shubhamkonline"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedin size={18} />
+              </a>
+            </div>
+          </div>
+
+          <small className="sl-copyright">
+            © 2025 Shubham. All rights reserved.
+          </small>
+        </div>
+      </footer> */}
+
+      <footer className="sl-footer">
+        <img
+          className="sl-footer-background"
+          src={footerImg}
+          alt=""
+          aria-hidden="true"
+        />
+
+        <div className="sl-footer-overlay"></div>
+
+        <div className="sl-footer-content">
+          <div className="sl-footer-bottom">
+            <div className="sl-brand">
+              <span className="sl-footer-logo">
+                <img src={logo} alt="Shubham" />
+              </span>
+              <p>Clean Websites. Stronger Businesses.</p>
+            </div>
+
+            <div className="sl-social">
+              <h4>Follow Me</h4>
+              <div>
+                <a
+                  href="https://www.instagram.com/shubhamk.online"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                >
+                  <BiLogoInstagramAlt size={30} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/shubhamkonline"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                >
+                  <FaLinkedin size={26} />
+                </a>
+              </div>
+            </div>
+
+            <small className="sl-copyright">
+              © 2026 Shubham. All rights reserved.
+            </small>
+          </div>
         </div>
       </footer>
     </main>
