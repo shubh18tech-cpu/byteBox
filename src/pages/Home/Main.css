@@ -2615,8 +2615,13 @@ textarea {
 
 @media (max-width: 850px) {
   .site-header {
-    padding: 12px 20px;
-    gap: 10px;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .hero {
+    margin-top: 65px;
+    border-top: 0;
   }
 
   .site-header .brand {
@@ -3050,18 +3055,18 @@ textarea {
   }
 
   .review-card p {
-  font-size: 14px;
-  line-height: 1.6;
-}
+    font-size: 14px;
+    line-height: 1.6;
+  }
 
-.review-card h3 {
-  font-size: 14px;
-  line-height: 1.4;
-}
+  .review-card h3 {
+    font-size: 14px;
+    line-height: 1.4;
+  }
 
-.review-card small {
-  font-size: 12px;
-}
+  .review-card small {
+    font-size: 12px;
+  }
 
   .footer-top {
     flex-direction: column;
@@ -3626,7 +3631,6 @@ textarea {
     max-width: 100%;
   }
 }
-
 
 /* Mobile layout refinements */
 @media (max-width: 600px) {
