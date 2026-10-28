@@ -209,39 +209,65 @@ const benefits = [
 const plans = [
   {
     name: "Basic",
-    subtitle: "One-page website",
+    badge: "Best for Starters",
+    subtitle: "Perfect for getting your business online",
     price: "₹999",
     features: [
-      "1 Page (Home)",
-      "Mobile Responsive",
-      "Contact Form",
-      "Basic SEO Setup",
-      "2 Months Free Support",
+      "Single-Page Business Static Website",
+      "Professional & Modern Design",
+      "Mobile, Tablet & Desktop Responsive",
+      "About, Services & Contact Sections",
+      "WhatsApp Contact Button",
+      "Google Maps Integration",
+      "Contact Form Integration",
+      "Basic SEO & Google Indexing Setup",
+      "Social Media Profile Links",
+      "15 Days Free Technical Support",
     ],
   },
   {
     name: "Standard",
-    subtitle: "Multi-section business website",
+    badge: "Most Popular",
+    subtitle: "Everything Your Business Needs Online",
     price: "₹2,999",
     popular: true,
     features: [
-      "Up to 5 Sections (Home, About, Services etc.)",
-      "Mobile Responsive",
-      "Contact Form + WhatsApp Button",
-      "Basic SEO Setup",
-      "6 Months Free Support",
+      "Custom Business Static Website",
+      "Up to 5 Pages",
+      "Home, About, Services, Gallery & Contact",
+      "Mobile, Tablet & Desktop Responsive",
+      "WhatsApp Contact Button",
+      "Contact Form with Email Notifications",
+      "Social Media Integration",
+      "Image Gallery / Portfolio Showcase",
+      "Basic On-Page SEO Setup",
+      "Page Titles & Meta Descriptions",
+      "Favicon & Professional Branding Setup",
+      "3 Months Free Technical Support",
     ],
   },
   {
     name: "Premium",
-    subtitle: "Multi-page business website",
+    badge: "Premium Choice",
+    subtitle: "A complete professional website experience",
     price: "₹6,799",
     features: [
+      "Premium Custom Static Website",
       "Up to 10 Pages",
-      "Mobile Responsive",
-      "Contact Form + WhatsApp Button",
-      "SEO Optimized",
-      "12 Months Free Support",
+      "Unique Layout for Key Pages",
+      "Fully Responsive Across Devices",
+      "Advanced WhatsApp & Contact Integration",
+      "Email Notifications for Contact Forms",
+      "Portfolio, Gallery & Testimonial Sections",
+      "Image Slider / Project Showcase",
+      "Enhanced On-Page SEO Setup",
+      "Website Speed & Performance Optimization",
+      "Social Media & Google Maps Integration",
+      "Custom 404 Page & Favicon",
+      "Free SSL (HTTPS) on Supported Hosting",
+      "Basic Website Analytics Integration",
+      "2 Rounds of Design Revisions",
+      "6 Months Free Technical Support",
     ],
   },
 ];
@@ -651,8 +677,12 @@ export default function Main() {
               className={`price-card ${plan.popular ? "popular" : ""}`}
               key={plan.name}
             >
-              {plan.popular && (
-                <span className="popular-label">Most Popular</span>
+              {plan.badge && (
+                <span
+                  className={`popular-label badge-${plan.name.toLowerCase()}`}
+                >
+                  {plan.badge}
+                </span>
               )}
               <h3>{plan.name}</h3>
               <p className="plan-subtitle">{plan.subtitle}</p>
