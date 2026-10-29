@@ -211,7 +211,7 @@ const plans = [
     name: "Basic",
     badge: "Best for Starters",
     subtitle: "Perfect for getting your business online",
-    price: "₹1999",
+    price: "₹1,999",
     features: [
       "Single-Page Business Static Website",
       "Professional & Modern Design",
