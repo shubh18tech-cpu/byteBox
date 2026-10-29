@@ -731,13 +731,13 @@ export default function Main() {
               </div>
             </div>
 
-            <div className="sl-contact-item">
+            {/* <div className="sl-contact-item">
               <span>⌕</span>
               <div>
                 <small>Phone</small>
                 <strong>+91 73544 00137</strong>
               </div>
-            </div>
+             </div> */}
 
             <div className="sl-contact-item">
               <span>⌖</span>
