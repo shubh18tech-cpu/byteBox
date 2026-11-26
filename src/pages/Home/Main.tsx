@@ -211,7 +211,7 @@ const plans = [
     name: "Basic",
     badge: "Best for Starters",
     subtitle: "Perfect for getting your business online",
-    price: "₹1,999",
+    price: "₹2,499",
     features: [
       "Single-Page Business Static Website",
       "Professional & Modern Design",
@@ -229,7 +229,7 @@ const plans = [
     name: "Standard",
     badge: "Most Popular",
     subtitle: "Everything Your Business Needs Online",
-    price: "₹4,999",
+    price: "₹4,799",
     popular: true,
     features: [
       "Custom Business Static Website",
