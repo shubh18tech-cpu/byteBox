@@ -1,1045 +1,1384 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Asterisk,
+  Check,
+  ChevronDown,
+  Code2,
+  Compass,
+  Globe2,
+  Layers3,
+  Menu,
+  MessageCircle,
+  MonitorSmartphone,
+  PenTool,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
 import "./Main.css";
-import React from "react";
-import { BiLogoInstagramAlt } from "react-icons/bi";
-import { FaLinkedin } from "react-icons/fa";
-import { useEffect, useState } from "react";
 
-import MakeOver from "../../assets/images/MakeOver.png";
-import InteriorDesign from "../../assets/images/InteriorDesign.png";
-import WeddingPhotography from "../../assets/images/WeddingPhotography.png";
-import FitnessYoga from "../../assets/images/FitnessYoga.png";
-import BoutiqueDesign from "../../assets/images/BoutiqueDesign.png";
-import PropertyDealer from "../../assets/images/PropertyDesign.png";
+gsap.registerPlugin(ScrollTrigger);
 
-import heroPic from "../../assets/images/heroPic.png";
-import rocketImage from "../../assets/images/Rocket Launch Bursting from Laptop.png";
-import footerImg from "../../assets/images/footerImg.jpg";
-import logo from "../../assets/images/logo.png";
-
-type IconName =
-  | "building"
-  | "image"
-  | "target"
-  | "user"
-  | "store"
-  | "zap"
-  | "phone"
-  | "clock"
-  | "spark"
-  | "message"
-  | "contact";
-
-function Icon({ name }: { name: IconName }) {
-  const paths: Record<IconName, React.ReactNode> = {
-    building: (
-      <>
-        <rect x="5" y="3" width="14" height="18" rx="2" />
-        <path d="M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2M11 21v-3h2v3" />
-      </>
-    ),
-    image: (
-      <>
-        <rect x="3" y="3" width="18" height="18" rx="3" />
-        <circle cx="8.5" cy="8.5" r="1.5" />
-        <path d="m21 15-5-5L5 21" />
-      </>
-    ),
-    target: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="5" />
-        <circle cx="12" cy="12" r="1" />
-        <path d="m16 8 5-5" />
-      </>
-    ),
-    user: (
-      <>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21a8 8 0 0 1 16 0" />
-      </>
-    ),
-    store: (
-      <>
-        <path d="M3 10h18l-2-6H5z" />
-        <path d="M5 10v10h14V10M9 20v-6h6v6" />
-        <path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" />
-      </>
-    ),
-    zap: (
-      <>
-        <path d="m13 2-3 8h7l-7 12 1-9H5z" />
-      </>
-    ),
-    phone: (
-      <>
-        <rect x="6" y="2" width="12" height="20" rx="2" />
-        <path d="M10 18h4" />
-      </>
-    ),
-    clock: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </>
-    ),
-    spark: (
-      <>
-        <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" />
-        <path d="m19 15 1 2 2 1-2 1-1 2-1-2-2-1 2-1z" />
-      </>
-    ),
-    message: (
-      <>
-        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z" />
-      </>
-    ),
-    contact: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m3 7 9 6 9-6" />
-      </>
-    ),
-  };
-  return (
-    <svg
-      className="icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {paths[name]}
-    </svg>
-  );
-}
+const BUSINESS = {
+  name: "SHABBY",
+  email: "shubh18tech@gmail.com", // e.g. hello@yourdomain.com
+  whatsapp: "917999720862", // international format, digits only, e.g. 919876543210
+  instagram: "https://www.instagram.com/shubhamk.online/?utm_source=chatgpt.com",
+  linkedin: "",
+  website: "https://shubhamk.online/", // canonical URL, e.g. https://yourdomain.com
+  formEndpoint: "", // optional Formspree / your own API endpoint
+};
 
 const services = [
   {
-    icon: "building" as const,
-    title: "Business Website",
-    text: "Showcase your company, services and contact details in a professional way.",
+    n: "01",
+    title: "Website design & development",
+    desc: "A considered digital home for your business, shaped around your goals, content and customers.",
+    icon: MonitorSmartphone,
+    tags: ["Business websites", "Landing pages", "React development"],
   },
   {
-    icon: "image" as const,
-    title: "Portfolio Website",
-    text: "Perfect for creators, artists, freelancers and professionals to display their work.",
+    n: "02",
+    title: "UI / UX design",
+    desc: "Clear structures and intuitive interfaces that make every interaction feel natural and purposeful.",
+    icon: PenTool,
+    tags: ["Wireframes", "Interface design", "Design systems"],
   },
   {
-    icon: "target" as const,
-    title: "Landing Page",
-    text: "A simple page, focused on your key message, product or service.",
+    n: "03",
+    title: "Responsive web design",
+    desc: "Carefully adapted layouts that feel consistent and effortless across phones, tablets and desktops.",
+    icon: Layers3,
+    tags: ["Mobile-first", "Cross-device", "Accessibility"],
   },
   {
-    icon: "user" as const,
-    title: "Personal Brand Website",
-    text: "Build your online identity and stand out from the crowd.",
-  },
-  {
-    icon: "store" as const,
-    title: "Small Business Website",
-    text: "Get your local business online and make it easier for customers to reach you.",
+    n: "04",
+    title: "Website maintenance",
+    desc: "Practical updates and improvements to help keep your website current after launch.",
+    icon: ShieldCheck,
+    tags: ["Content updates", "Improvements", "Ongoing support"],
   },
 ];
-
-const projects = [
-  {
-    title: "Makeup Artist",
-    image: MakeOver,
-    tags: ["Business", "Portfolio"],
-    url: "https://tamplate-portal.vercel.app/makeOver",
-  },
-  {
-    title: "Interior Design",
-    image: InteriorDesign,
-    tags: ["Portfolio", "Landing Page"],
-    url: "https://tamplate-portal.vercel.app/interiorDesign",
-  },
-  {
-    title: "Photography",
-    image: WeddingPhotography,
-    tags: ["Business", "Portfolio"],
-    url: "https://tamplate-portal.vercel.app/weddingPhotography",
-  },
-  {
-    title: "Fitness & Yoga",
-    image: FitnessYoga,
-    tags: ["Portfolio", "Business"],
-    url: "https://tamplate-portal.vercel.app/fitnessYoga",
-  },
-  {
-    title: "Boutique",
-    image: BoutiqueDesign,
-    tags: ["Business", "Portfolio"],
-    url: "https://tamplate-portal.vercel.app/boutiqueDesign",
-  },
-  {
-    title: "Property Dealer",
-    image: PropertyDealer,
-    tags: ["Business", "Portfolio"],
-    url: "https://tamplate-portal.vercel.app/propertyDesign",
-  },
+const advantages = [
+  [
+    "Personalized attention",
+    "A focused two-person team means direct conversations, thoughtful decisions and fewer hand-offs.",
+  ],
+  [
+    "Design with intention",
+    "Every layout, interaction and detail has a job to do: make your business easier to understand and trust.",
+  ],
+  [
+    "Responsive by default",
+    "We consider smaller screens from the beginning, not as an afterthought at the end.",
+  ],
+  [
+    "Clear communication",
+    "You work directly with the people shaping and building your website, with progress kept transparent.",
+  ],
+];
+const process = [
+  [
+    "01",
+    "Discovery & discussion",
+    "We learn about your business, audience, goals, content and practical requirements.",
+  ],
+  [
+    "02",
+    "Planning & design",
+    "We shape the site structure and visual direction before moving into implementation.",
+  ],
+  [
+    "03",
+    "Development",
+    "We build the approved experience with responsive layouts and considered interactions.",
+  ],
+  [
+    "04",
+    "Testing & refinement",
+    "We review the website across screen sizes, check key interactions and refine the details.",
+  ],
+  [
+    "05",
+    "Launch & support",
+    "After your approval, we help publish the website and provide the support agreed for the project.",
+  ],
+];
+const faqs = [
+  [
+    "How long does it take to build a website?",
+    "Timing depends on the number of pages, content readiness and functionality. After discussing your requirements, we will share a realistic schedule before work begins.",
+  ],
+  [
+    "Do you build mobile-responsive websites?",
+    "Yes. Responsive behaviour is part of our design and development process, with layouts considered for mobile, tablet and desktop.",
+  ],
+  [
+    "What is your website development process?",
+    "We work through discovery, planning and design, development, testing, and launch. You are involved at the key review and approval points.",
+  ],
+  [
+    "Can you redesign an existing website?",
+    "Yes. We can discuss your current website, what is working, and what needs to improve before recommending a redesign scope.",
+  ],
+  [
+    "Do you provide website maintenance?",
+    "We can provide updates and ongoing support when agreed as part of the project or a separate maintenance arrangement.",
+  ],
+  [
+    "How can I start a project with your team?",
+    "Send us a short description using the enquiry form. We will review the brief and get back to you using the contact details you provide.",
+  ],
+  [
+    "What information do you need before starting?",
+    "A little about your business, your audience, the purpose of the website, preferred pages, examples you like and any deadline or budget guidance.",
+  ],
+  [
+    "Do you work with international clients?",
+    "Yes. We can communicate remotely in English and coordinate project reviews across locations. Meeting times can be agreed around both schedules.",
+  ],
+  [
+    "How do you handle project communication?",
+    "You communicate directly with our small team. We agree on the communication channel, review points and update frequency at the start.",
+  ],
+  [
+    "What happens after the website is launched?",
+    "We complete the agreed handover and provide any post-launch support included in your project scope. Further updates can be discussed separately.",
+  ],
 ];
 
-const benefits = [
-  {
-    icon: "spark" as const,
-    title: "Professional Presentation",
-    text: "Showcase your business with a clean and modern design.",
-  },
-  {
-    icon: "zap" as const,
-    title: "Showcase Your Services & Portfolio",
-    text: "Let your work speak for you.",
-  },
-  {
-    icon: "message" as const,
-    title: "Easy Access to Information",
-    text: "Help customers find what they need, quickly.",
-  },
-  {
-    icon: "contact" as const,
-    title: "Direct Contact Options",
-    text: "Get calls, WhatsApp messages and emails, instantly.",
-  },
-];
-
-const plans = [
-  {
-    name: "Basic",
-    badge: "Best for Starters",
-    subtitle: "Perfect for getting your business online",
-    price: "₹2,499",
-    features: [
-      "Single-Page Business Static Website",
-      "Professional & Modern Design",
-      "Mobile, Tablet & Desktop Responsive",
-      "About, Services & Contact Sections",
-      "WhatsApp Contact Button",
-      "Google Maps Integration",
-      "Contact Form Integration",
-      "Basic SEO & Google Indexing Setup",
-      "Social Media Profile Links",
-      "15 Days Free Technical Support",
-    ],
-  },
-  {
-    name: "Standard",
-    badge: "Most Popular",
-    subtitle: "Everything Your Business Needs Online",
-    price: "₹4,799",
-    popular: true,
-    features: [
-      "Custom Business Static Website",
-      "Up to 5 Pages",
-      "Home, About, Services, Gallery & Contact",
-      "Mobile, Tablet & Desktop Responsive",
-      "WhatsApp Contact Button",
-      "Contact Form with Email Notifications",
-      "Social Media Integration",
-      "Image Gallery / Portfolio Showcase",
-      "Basic On-Page SEO Setup",
-      "Page Titles & Meta Descriptions",
-      "Favicon & Professional Branding Setup",
-      "3 Months Free Technical Support",
-    ],
-  },
-  {
-    name: "Premium",
-    badge: "Premium Choice",
-    subtitle: "A complete professional website experience",
-    price: "₹9,799",
-    features: [
-      "Premium Custom Static Website",
-      "Up to 10 Pages",
-      "Unique Layout for Key Pages",
-      "Fully Responsive Across Devices",
-      "Advanced WhatsApp & Contact Integration",
-      "Email Notifications for Contact Forms",
-      "Portfolio, Gallery & Testimonial Sections",
-      "Image Slider / Project Showcase",
-      "Enhanced On-Page SEO Setup",
-      "Website Speed & Performance Optimization",
-      "Social Media & Google Maps Integration",
-      "Custom 404 Page & Favicon",
-      "Free SSL (HTTPS) on Supported Hosting",
-      "Basic Website Analytics Integration",
-      "2 Rounds of Design Revisions",
-      "6 Months Free Technical Support",
-    ],
-  },
-];
-
-const reviews = [
-  {
-    name: "Ankita Pawar",
-    role: "Makeup Artist",
-    text: "I wanted a website that could showcase my makeup work and help people understand my services. Shubham understood my requirements and created a beautiful, professional-looking website. The design is clean, my work is presented really well, and the overall experience was smooth from start to finish.",
-  },
-  {
-    name: "Amol More",
-    role: "Fitness Trainer",
-    text: "Working with Shubham was a great experience. I needed a website where I could present my fitness services, training details, and contact information in one place. He understood what I was looking for and created a modern, easy-to-use design. Communication was smooth throughout the process, and the final website turned out really well.",
-  },
-  {
-    name: "Sagar Nilakh",
-    role: "Interior Designer",
-    text: "Having a professional website to showcase my interior design projects was important for my business. Shubham created a clean and elegant design that presents my work beautifully and matches my brand's style. He listened to my suggestions, made the process easy, and delivered a website that I'm happy to share with potential clients.",
-  },
-];
-
-// function Logo() {
-//   return (
-//     <a className="brand" href="#home" aria-label="Shubham home">
-//       <span className="brand-mark">&lt;/&gt;</span>
-//       <span>Shubham</span>
-//     </a>
-//   );
-// }
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <span className="eyebrow">{children}</span>;
-}
-
-export default function Main() {
-  const [menuOpen, setMenuOpen] = React.useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
+function useReveal() {
   useEffect(() => {
-    const handlePageShow = () => {
-      if (sessionStorage.getItem("sl-contact-form-submitted") === "true") {
-        const form = document.querySelector<HTMLFormElement>(".sl-form");
-        form?.reset();
-        setIsSubmitting(false);
-        sessionStorage.removeItem("sl-contact-form-submitted");
-      }
-    };
-
-    window.addEventListener("pageshow", handlePageShow);
-
+    const elements = gsap.utils.toArray<HTMLElement>("[data-reveal]");
+    const ctx = gsap.context(() => {
+      elements.forEach((el) =>
+        gsap.fromTo(
+          el,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+          },
+        ),
+      );
+    });
     return () => {
-      window.removeEventListener("pageshow", handlePageShow);
+      ctx.revert();
+      ScrollTrigger.refresh();
     };
   }, []);
+}
+
+function Brand({ light = false }: { light?: boolean }) {
+  return (
+    <Link
+      to="/"
+      className={`brand ${light ? "brand-light" : ""}`}
+      aria-label={`${BUSINESS.name} home`}
+    >
+      <span className="brand-mark">
+        <Asterisk size={22} strokeWidth={2.5} />
+      </span>
+      <span>
+        {BUSINESS.name}
+        <small>DEVELOPMENT TEAM</small>
+      </span>
+    </Link>
+  );
+}
+
+function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const items = [
+    ["Services", "/#services"],
+    ["Our work", "/#work"],
+    ["About us", "/#about"],
+    ["Our process", "/#process"],
+    ["Contact", "/#contact"],
+    ["FAQ's", "/#faq"],
+  ];
 
   return (
-    <main className="shubham-site" id="home">
-      <header className="site-header">
-        <div className="header-site-logo">
-          <img src={logo} alt="Shubham" />
-        </div>
-        <nav
-          className={`main-nav${menuOpen ? " is-open" : ""}`}
-          id="main-navigation"
-          aria-label="Main navigation"
-        >
-          <a href="#services" onClick={() => setMenuOpen(false)}>
-            Services
-          </a>
-          <a href="#portfolio" onClick={() => setMenuOpen(false)}>
-            Portfolio
-          </a>
-          <a href="#why-us" onClick={() => setMenuOpen(false)}>
-            Why Website?
-          </a>
-          <a href="#pricing" onClick={() => setMenuOpen(false)}>
-            Pricing
-          </a>
-          <a href="#reviews" onClick={() => setMenuOpen(false)}>
-            Reviews
-          </a>
-          <a href="#contact" onClick={() => setMenuOpen(false)}>
-            Contact
-          </a>
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="nav-wrap">
+        <Brand />
+
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {items.map(([label, href]) => (
+            <a key={label} href={href}>
+              {label}
+            </a>
+          ))}
         </nav>
 
-        <a
-          className="button button-purple header-cta"
-          href="#contact"
-          onClick={() => setMenuOpen(false)}
-        >
-          Get a Website <span>→</span>
+        <a className="nav-cta" href="/#contact">
+          Let’s talk <ArrowUpRight size={16} />
         </a>
 
         <button
-          className={`nav-toggle${menuOpen ? " is-open" : ""}`}
-          type="button"
-          aria-label={
-            menuOpen ? "Close navigation menu" : "Open navigation menu"
-          }
-          aria-expanded={menuOpen}
-          aria-controls="main-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
+          className="menu-toggle"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((prev) => !prev)}
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          {open ? <X /> : <Menu />}
         </button>
-      </header>
+      </div>
 
-      <section className="hero">
-        <div className="hero-copy">
-          <SectionLabel>Modern · Responsive · Affordable</SectionLabel>
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            className="mobile-nav"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28 }}
+            aria-label="Mobile navigation"
+          >
+            {items.map(([label, href], i) => (
+              <motion.a
+                key={label}
+                href={href}
+                onClick={() => setOpen(false)}
+                initial={{ opacity: 0, x: 12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.04 }}
+              >
+                {label}
+                <ArrowUpRight size={17} />
+              </motion.a>
+            ))}
+
+            <a
+              className="mobile-talk"
+              href="/#contact"
+              onClick={() => setOpen(false)}
+            >
+              Start a project <ArrowUpRight size={17} />
+            </a>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
+
+function Hero() {
+  const reduce = useReducedMotion();
+  return (
+    <section className="hero" id="home">
+      <div className="hero-grid" />
+      <div className="hero-inner">
+        <motion.div
+          className="hero-copy"
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, ease: [0.2, 0.75, 0.2, 1] }}
+        >
+          <div className="eyebrow">
+            <span className="eyebrow-line" /> INDEPENDENT WEB DESIGN &
+            DEVELOPMENT
+          </div>
           <h1>
-            Turn Your Business
-            <br />
-            into a <span>Digital Brochure.</span>
+            Building digital experiences that <em>move businesses forward.</em>
           </h1>
-          <p>
-            I build clean, modern and responsive static websites for businesses,
-            showcasing your services, portfolio and contact details — all in one
-            place. Let’s make your business look professional online.
+          <p className="hero-description">
+            We design and develop modern, high-performing websites that help
+            businesses establish their digital presence and grow with
+            confidence.
           </p>
           <div className="hero-actions">
-            <a className="button button-purple" href="#portfolio">
-              View My Work <span>→</span>
+            <a className="button button-dark" href="/#work">
+              Explore our work <ArrowUpRight size={17} />
             </a>
-            <a className="button button-outline" href="#contact">
-              Get Your Website
+            <a className="text-link" href="/#contact">
+              Start a project{" "}
+              <span>
+                <ArrowUpRight size={17} />
+              </span>
             </a>
           </div>
-          <div className="hero-points">
-            <div>
-              <Icon name="clock" />
-              <span>
-                <b>Fast Loading</b>
-                <small>Better user experience</small>
-              </span>
-            </div>
-            <div>
-              <Icon name="phone" />
-              <span>
-                <b>Mobile Friendly</b>
-                <small>Looks great on all devices</small>
-              </span>
-            </div>
-            <div>
-              <Icon name="clock" />
-              <span>
-                <b>Clean Code</b>
-                <small>Lightweight & reliable</small>
-              </span>
-            </div>
+          <div className="hero-note">
+            <span className="note-dot" /> A small, hands-on team. A considered
+            approach.
           </div>
-        </div>
-        <div className="hero-visual">
-          <div className="handwritten">
-            Your Business
-            <br />
-            Online 24/7 <span>↶</span>
+        </motion.div>
+        <motion.div
+          className="hero-art"
+          initial={reduce ? false : { opacity: 0, scale: 0.94, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{
+            duration: 1.05,
+            delay: 0.12,
+            ease: [0.2, 0.75, 0.2, 1],
+          }}
+          aria-label="Abstract layered website interface preview"
+        >
+          <div className="art-orbit orbit-one" />
+          <div className="art-orbit orbit-two" />
+          <motion.div
+            className="float-label label-top"
+            animate={reduce ? {} : { y: [0, -8, 0] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <span className="mini-dot" /> DIGITAL, WITH INTENTION
+          </motion.div>
+          <motion.div
+            className="browser-card browser-back"
+            animate={reduce ? {} : { y: [0, 8, 0], rotate: [7, 8.5, 7] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <div className="browser-bar">
+              <i />
+              <i />
+              <i />
+              <span>studio / overview</span>
+            </div>
+            <div className="back-content">
+              <div className="back-kicker" />
+              <div className="back-title" />
+              <div className="back-title short" />
+              <div className="back-image" />
+            </div>
+          </motion.div>
+          <motion.div
+            className="browser-card browser-front"
+            animate={reduce ? {} : { y: [0, -10, 0], rotate: [-3, -2, -3] }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <div className="browser-bar">
+              <i />
+              <i />
+              <i />
+              <span>yourbrand.com</span>
+              <ArrowUpRight size={12} />
+            </div>
+            <div className="front-content">
+              <div className="front-top">
+                <b>FORM / FUNCTION</b>
+                <span>MENU +</span>
+              </div>
+              <div className="front-headline">
+                Make room
+                <br />
+                <em>for better.</em>
+              </div>
+              <div className="front-bottom">
+                <span>
+                  Thoughtful digital
+                  <br />
+                  experiences for today.
+                </span>
+                <span className="front-circle">
+                  <ArrowUpRight size={21} />
+                </span>
+              </div>
+              <div className="front-index">01 — 04</div>
+            </div>
+          </motion.div>
+          <motion.div
+            className="floating-chip chip-one"
+            animate={reduce ? {} : { y: [0, -7, 0] }}
+            transition={{ duration: 4.5, repeat: Infinity }}
+          >
+            <Code2 size={16} /> BUILT WITH CARE
+          </motion.div>
+          <motion.div
+            className="floating-chip chip-two"
+            animate={reduce ? {} : { y: [0, 7, 0] }}
+            transition={{ duration: 5.5, repeat: Infinity }}
+          >
+            <Globe2 size={16} /> READY FOR EVERY SCREEN
+          </motion.div>
+          <div className="art-caption">DIGITAL CRAFT / 001</div>
+        </motion.div>
+      </div>
+      <a className="scroll-cue" href="/#intro">
+        <span>SCROLL TO EXPLORE</span>
+        <ArrowDown size={15} />
+      </a>
+    </section>
+  );
+}
+
+function IntroStrip() {
+  const items = [
+    ["02", "Team members"],
+    ["Direct", "Communication"],
+    ["Responsive", "By design"],
+    ["End-to-end", "Website delivery"],
+  ];
+  return (
+    <section className="intro-strip" id="intro">
+      <div className="section-shell intro-grid">
+        {items.map(([big, small], i) => (
+          <div className="intro-item" key={small} data-reveal>
+            <span className="intro-index">0{i + 1}</span>
+            <strong>{big}</strong>
+            <span>{small}</span>
           </div>
-          <img
-            src={heroPic}
-            alt="Business website shown on desktop and mobile devices"
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SectionHeading({
+  kicker,
+  title,
+  description,
+  dark = false,
+}: {
+  kicker: string;
+  title: string;
+  description?: string;
+  dark?: boolean;
+}) {
+  return (
+    <div className={`section-heading ${dark ? "on-dark" : ""}`} data-reveal>
+      <div className="eyebrow">
+        <span className="eyebrow-line" />
+        {kicker}
+      </div>
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
+
+function Work() {
+  return (
+    <section className="work-section section-pad" id="work">
+      <div className="section-shell">
+        <div className="work-heading">
+          <SectionHeading
+            kicker="A selection of work"
+            title="Selected work."
+            description="A selection of digital experiences designed and developed with attention to detail."
           />
-        </div>
-      </section>
-
-      <section className="section services-section" id="services">
-        <div className="section-heading">
-          <div>
-            <SectionLabel>What I Offer</SectionLabel>
-            <h2>My Services</h2>
-            <p>Simple, clean and effective websites for your business needs.</p>
+          <div className="work-side-note">
+            OUR PORTFOLIO
+            <br />
+            IS GROWING <Asterisk size={18} />
           </div>
-          <a className="text-link" href="#contact">
-            View All Services <span>→</span>
-          </a>
         </div>
-        <div className="service-grid">
-          {services.map((service) => (
-            <article className="service-card" key={service.title}>
-              <div className="icon-bubble">
-                <Icon name={service.icon} />
+        <div className="work-empty" data-reveal>
+          <div className="empty-visual">
+            <div className="empty-window">
+              <div className="window-top">
+                <i />
+                <i />
+                <i />
+                <span>PROJECT PREVIEW</span>
               </div>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section portfolio-section" id="portfolio">
-        <div className="section-heading">
-          <div>
-            <SectionLabel>Recent Projects</SectionLabel>
-            <h2>My Portfolio</h2>
-            <p>
-              Here are some websites I’ve built for real businesses. Each one is
-              designed
-              <br className="desktop-break" /> to be clean, fast and fully
-              responsive.
-            </p>
-          </div>
-          <a className="text-link" href="#contact">
-            View All Projects <span>→</span>
-          </a>
-        </div>
-        <div className="project-grid">
-          {projects.map((project) => (
-            <article className="project-card" key={project.title}>
-              <img
-                className="project-image"
-                src={project.image}
-                alt={`${project.title} website preview`}
-              />
-
-              <h3>{project.title}</h3>
-
-              <div className="tag-row">
-                <div>
-                  {project.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
-                  ))}
+              <div className="window-body">
+                <div className="window-nav">
+                  <b>YOUR BRAND</b>
+                  <span>ABOUT&nbsp;&nbsp; SERVICES&nbsp;&nbsp; CONTACT</span>
                 </div>
-
-                <div className="project-actions">
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="small-button dark-button"
-                  >
-                    Live Preview
-                  </a>
+                <div className="window-copy">
+                  <small>THE NEXT CHAPTER STARTS HERE</small>
+                  <strong>
+                    A clearer
+                    <br />
+                    <em>digital presence.</em>
+                  </strong>
+                  <span className="window-line" />
                 </div>
+                <div className="window-shape shape-a" />
+                <div className="window-shape shape-b" />
               </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="sl-styles">
-        <div className="sl-headTitle">
-          <div>
-            <div className="sl-eyebrow sl-eyebrow-dark">
-              Two Ways to Bring Your Business Online
             </div>
-            <h2>
-              Choose the Style That
+            <span className="visual-index">
+              FIG. 01 / A CANVAS FOR WHAT'S NEXT
+            </span>
+          </div>
+          <div className="empty-copy">
+            <span className="project-status">
+              <i /> PORTFOLIO IN PROGRESS
+            </span>
+            <h3>
+              Good work deserves
               <br />
-              Fits Your Business.
-            </h2>
-            <p className="sl-styles-intro">
-              Whether you want a simple and elegant brochure look or a
-              <br className="sl-desktop" /> full professional website, I’ve got
-              you covered.
+              <em>to be seen.</em>
+            </h3>
+            <p>
+              We have recently begun working with our first client. As projects
+              are completed and approved for display, this space will become a
+              collection of real work, real challenges and considered outcomes.
             </p>
+            <a href="/#contact" className="inline-arrow">
+              Discuss a project <ArrowUpRight size={17} />
+            </a>
           </div>
-          <p className="sl-quote">
-            “It’s not just a website, it’s your business — online.”
-            <br />
-            <span>— Shubham</span>
-          </p>
         </div>
-
-        <div className="sl-style-cards">
-          <article className="sl-style-card sl-style-card-light">
-            <span className="sl-card-icon">▣</span>
-            <h3 className="sl-style-cardsH3">
-              Turn Your Business Into
-              <br />a Digital Brochure.
-            </h3>
-            <p>
-              A clean, modern static website that showcases your services,
-              portfolio and contact details — all in one place.
-            </p>
-            <ul>
-              <li>Perfect for small businesses,</li>
-              <li>freelancers and professionals.</li>
-            </ul>
-            <a className="sl-button" href="#portfolio">
-              Explore Templates <span>→</span>
-            </a>
-          </article>
-          <article className="sl-style-card sl-style-card-outline">
-            <span className="sl-card-icon">⌕</span>
-            <h3 className="sl-style-cardsH3Sec">
-              Turn Your Business Into
-              <br />a Professional Website.
-            </h3>
-            <p>
-              A complete online presence with multiple pages, detailed
-              information, portfolio, services and easy contact options.
-            </p>
-            <ul>
-              <li>Best for established businesses</li>
-              <li>and growing brands.</li>
-            </ul>
-            <a className="sl-button" href="#portfolio">
-              Explore Templates <span>→</span>
-            </a>
-          </article>
-        </div>
-        {/* <p className="sl-quote">
-          “It’s not just a website, it’s your business — online.”
-          <br />
-          <span>— Shubham</span>
-        </p> */}
-      </section>
-
-      <section className="business-band" id="why-us">
-        <div className="business-copy">
-          <SectionLabel>More Than Just a Website</SectionLabel>
-
-          <h2>
-            More Than a Website.
-            <br />
-            Your Business Deserves
-            <br />
-            Its Own Digital Space.
-          </h2>
-
-          <p>
-            Your website is more than just a link. It’s your business’s digital
-            brochure — bringing your services, portfolio, business details and
-            contact options together in one professional place, 24/7.
-          </p>
-
-          <a className="button button-purple business-cta" href="#contact">
-            Get Your Website <span>→</span>
+        <div className="work-bottom">
+          <span>REAL PROJECTS. HONEST PRESENTATION. ALWAYS.</span>
+          <a href="/#contact">
+            Have a project for us? <ArrowUpRight size={16} />
           </a>
-
-          <div className="business-image-wrap">
-            <div className="business-image-glow"></div>
-            <img
-              src={rocketImage}
-              alt="Rocket launching from a laptop, representing business growth online"
-            />
-            <div className="business-image-badge">
-              <span className="business-badge-dot"></span>
-              Your Business. Your Website.
-            </div>
-          </div>
         </div>
+        <div className="work-projects-action" data-reveal>
+          <Link to="/projects" className="work-projects-button">
+            Explore all projects
+            <ArrowUpRight size={18} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-        <div className="business-benefits-panel">
-          <div className="benefits-heading">
-            <span className="benefits-kicker">WHY YOUR BUSINESS NEEDS ONE</span>
-            <h3>A Better Way to Present Your Business</h3>
-            <p>
-              Everything your potential customers need, in one easy-to-access
-              place.
-            </p>
-          </div>
-
-          <div className="benefit-list">
-            {benefits.map((benefit, index) => (
-              <div className="benefit" key={benefit.title}>
-                <div className="benefit-number">
-                  {String(index + 1).padStart(2, "0")}
+function Services() {
+  return (
+    <section className="services-section section-pad" id="services">
+      <div className="section-shell">
+        <SectionHeading
+          kicker="What we do"
+          title="Digital, made with purpose."
+          description="Thoughtful design and reliable development to help businesses build a strong digital presence."
+        />
+        <div className="services-list">
+          {services.map((s) => {
+            const Icon = s.icon;
+            return (
+              <article className="service-row" key={s.n} data-reveal>
+                <span className="service-number">{s.n}</span>
+                <div className="service-icon">
+                  <Icon size={24} strokeWidth={1.5} />
                 </div>
-
-                <div className="icon-bubble">
-                  <Icon name={benefit.icon} />
+                <div className="service-main">
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                  <div className="service-tags">
+                    {s.tags.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
                 </div>
+                <a
+                  href="/#contact"
+                  className="service-link"
+                  aria-label={`Discuss ${s.title}`}
+                >
+                  <ArrowUpRight />
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-                <div className="benefit-content">
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.text}</p>
-                </div>
-
-                <span className="benefit-arrow">↗</span>
+function WhyUs() {
+  return (
+    <section className="why-section section-pad">
+      <div className="section-shell why-layout">
+        <div className="why-intro">
+          <SectionHeading
+            kicker="The difference is in the details"
+            title="Small team. Closer collaboration."
+            description="A compact team is a deliberate choice: fewer hand-offs, more context and a closer connection between the brief and the finished website."
+          />
+          <a href="/#about" className="inline-arrow">
+            Get to know us <ArrowUpRight size={17} />
+          </a>
+        </div>
+        <div className="why-grid">
+          {advantages.map(([title, desc], i) => (
+            <article className="why-card" key={title} data-reveal>
+              <span className="why-count">0{i + 1} /</span>
+              <div className="why-symbol">
+                {
+                  [
+                    <Compass />,
+                    <Sparkles />,
+                    <MonitorSmartphone />,
+                    <MessageCircle />,
+                  ][i]
+                }
               </div>
+              <h3>{title}</h3>
+              <p>{desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Process() {
+  const [active, setActive] = useState(0);
+  return (
+    <section className="process-section section-pad" id="process">
+      <div className="section-shell">
+        <SectionHeading
+          kicker="A clear path forward"
+          title="From idea to launch."
+          description="A collaborative process that keeps the work focused, the decisions clear and the details considered."
+        />
+        <div className="process-layout">
+          <div className="process-list">
+            {process.map(([n, title], i) => (
+              <button
+                className={`process-step ${active === i ? "active" : ""}`}
+                key={n}
+                onClick={() => setActive(i)}
+                aria-pressed={active === i}
+              >
+                <span className="step-number">{n}</span>
+                <span className="step-title">{title}</span>
+                <span className="step-indicator">
+                  <ArrowUpRight size={17} />
+                </span>
+              </button>
             ))}
           </div>
-
-          <div className="benefits-footer">
-            <span className="benefits-footer-icon">✦</span>
-            <p>
-              <strong>Your business, all in one place.</strong>
-              <span>Professional. Accessible. Yours.</span>
-            </p>
+          <div className="process-detail" aria-live="polite">
+            <div className="detail-top">
+              <span>THE PROCESS</span>
+              <span>0{active + 1} / 05</span>
+            </div>
+            <div className="detail-icon">
+              <span>0{active + 1}</span>
+              <Asterisk size={54} strokeWidth={1} />
+            </div>
+            <h3>{process[active][1]}</h3>
+            <p>{process[active][2]}</p>
+            <div className="process-progress">
+              <span style={{ width: `${(active + 1) * 20}%` }} />
+            </div>
+            <div className="detail-bottom">
+              <span>ONE STEP AT A TIME</span>
+              <span>01 — 05</span>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className="section pricing-section" id="pricing">
-        <div className="section-heading">
-          <div>
-            <SectionLabel>Pricing</SectionLabel>
-            <h2>Simple & Transparent Pricing</h2>
-            <p>
-              Choose a plan that fits your business needs. All packages include
-              clean design,
-              <br className="desktop-break" /> responsive layout and basic SEO
-              setup.
-            </p>
+function About() {
+  return (
+    <section className="about-section section-pad" id="about">
+      <div className="section-shell about-layout">
+        <div className="about-art" data-reveal>
+          <div className="about-frame">
+            <div className="about-frame-top">
+              <span>INDEPENDENT BY DESIGN</span>
+              <Asterisk size={19} />
+            </div>
+            <div className="about-quote">
+              “Thoughtful work
+              <br />
+              starts with <em>listening.</em>”
+            </div>
+            <div className="about-frame-bottom">
+              <span>DESIGN / DEVELOPMENT</span>
+              <span>EST. WITH INTENTION</span>
+            </div>
           </div>
-          <div className="billing-switch">
-            <strong>One-Time</strong>
+          <div className="about-stamp">
+            N<br />S
           </div>
         </div>
-        <div className="pricing-grid">
-          {plans.map((plan) => (
-            <article
-              className={`price-card ${plan.popular ? "popular" : ""}`}
-              key={plan.name}
-            >
-              {plan.badge && (
-                <span
-                  className={`popular-label badge-${plan.name.toLowerCase()}`}
-                >
-                  {plan.badge}
-                </span>
-              )}
-              <h3>{plan.name}</h3>
-              <p className="plan-subtitle">{plan.subtitle}</p>
-              <div className="price">
-                {plan.price}
-                <small> / one time</small>
+        <div className="about-copy">
+          <SectionHeading
+            kicker="A little about us"
+            title="Small team. Thoughtful work. Meaningful digital experiences."
+          />
+          <p>
+            We are a two-person web development team focused on creating modern,
+            professional websites for businesses. We believe a strong website
+            should do more than look polished: it should communicate clearly,
+            feel effortless to use and reflect the care behind the business.
+          </p>
+          <p>
+            Our size allows us to work closely with each client, understand the
+            details and stay involved from the first conversation through to
+            launch. We value quality over unnecessary complexity, honest
+            communication and long-term working relationships.
+          </p>
+          <div className="about-values">
+            <span>01 / CLARITY</span>
+            <span>02 / CRAFT</span>
+            <span>03 / COLLABORATION</span>
+          </div>
+          <a href="/#contact" className="inline-arrow">
+            Let’s work together <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// function Team() {
+//   return (
+//     <section className="team-section section-pad">
+//       <div className="section-shell">
+//         <div className="team-head">
+//           <SectionHeading
+//             kicker="The people behind the work"
+//             title="Personal by nature."
+//             description="A close-knit team combining client-focused collaboration with hands-on technical expertise. From the first conversation to the final launch, we work together to bring every project to life."
+//           />
+//           <span className="team-count">
+//             01 — 02
+//             <br />A TWO-PERSON TEAM
+//           </span>
+//         </div>
+
+//         <div className="team-grid">
+//           {/* Founder */}
+//           <div className="team-card" data-reveal>
+//             <div className="team-portrait portrait-one">
+//               <div className="portrait-monogram">01</div>
+//               <span>
+//                 PROFILE IMAGE
+//                 <br />
+//                 TO BE ADDED
+//               </span>
+//             </div>
+
+//             <div className="team-meta">
+//               <div>
+//                 <h3>Shubham</h3>
+//                 <p>Founder & Client Relations</p>
+//               </div>
+//               <span>01</span>
+//             </div>
+
+//             <p className="team-description">
+//               Handles client communication, business development, and the
+//               complete project journey — from cold outreach and initial meetings
+//               to onboarding, payments, project planning, delivery coordination,
+//               and final website launch.
+//             </p>
+
+//           </div>
+
+//           {/* Developer */}
+//           <div className="team-card" data-reveal>
+//             <div className="team-portrait portrait-two">
+//               <div className="portrait-monogram">02</div>
+//               <span>
+//                 PROFILE IMAGE
+//                 <br />
+//                 TO BE ADDED
+//               </span>
+//             </div>
+
+//             <div className="team-meta">
+//               <div>
+//                 <h3>Ganesh</h3>
+//                 <p>Lead Developer & Technical Specialist</p>
+//               </div>
+//               <span>02</span>
+//             </div>
+
+//             <p className="team-description">
+//               Takes care of the complete technical side of projects, including
+//               website architecture, frontend development, responsive layouts,
+//               functionality, performance optimization, bug fixing, and
+//               implementation of the final design.
+//             </p>
+//           </div>
+//         </div>
+
+//         <p className="team-footnote">
+//           Two people, complementary expertise, and one shared commitment:
+//           delivering quality digital experiences from start to finish.
+//         </p>
+//       </div>
+//     </section>
+//   );
+// }
+
+function ClientExperience() {
+  const points = [
+    [
+      "Clear expectations",
+      "Scope, deliverables and next steps are discussed before the work begins.",
+    ],
+    [
+      "Collaborative reviews",
+      "You have opportunities to review the direction and share feedback at agreed milestones.",
+    ],
+    [
+      "Visible progress",
+      "We keep communication straightforward so you know what is happening and what comes next.",
+    ],
+    [
+      "Considered handover",
+      "The launch is followed by a clear handover and the support agreed for your project.",
+    ],
+  ];
+  return (
+    <section className="experience-section section-pad">
+      <div className="section-shell experience-layout">
+        <div>
+          <SectionHeading
+            kicker="The client experience"
+            title="What working together looks like."
+            description="We are building our portfolio one thoughtful project at a time. Until client feedback is available to share, here is what you can expect from our process."
+          />
+        </div>
+        <div className="experience-points">
+          {points.map(([title, desc], i) => (
+            <div className="experience-point" key={title} data-reveal>
+              <span>0{i + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{desc}</p>
               </div>
-              <ul>
-                {plan.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-              <a
-                href="#contact"
-                className={`button ${plan.popular ? "button-purple" : "button-light"}`}
-              >
-                Get Started <span>→</span>
-              </a>
-            </article>
+              <Check size={18} />
+            </div>
           ))}
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className="sl-contact" id="contact">
-        <div className="sl-contact-bg" aria-hidden="true" />
-        <div className="sl-contact-left">
-          <div className="sl-contact-heading">
-            <div className="eyebrow">Get In Touch</div>
-            <h2>
-              Let’s Build Your Business’s
-              <br />
-              Digital Presence.
-            </h2>
-            <p>
-              Have a project in mind? Fill out the form or reach out directly.
-              <br className="sl-desktop" /> I’d love to hear from you!
-            </p>
-          </div>
-
-          <div className="sl-contact-info">
-            <div className="sl-contact-item">
-              <span>✉</span>
-              <div>
-                <small>Email</small>
-                <strong>shubh18tech@gmail.com</strong>
-              </div>
-            </div>
-
-            {/* <div className="sl-contact-item">
-              <span>⌕</span>
-              <div>
-                <small>Phone</small>
-                <strong>+91 73544 00137</strong>
-              </div>
-             </div> */}
-
-            <div className="sl-contact-item">
-              <span>⌖</span>
-              <div>
-                <small>Location</small>
-                <strong>Mumbai, Maharashtra</strong>
-              </div>
-            </div>
-          </div>
+function FAQ() {
+  const [expanded, setExpanded] = useState<number | null>(0);
+  return (
+    <section className="faq-section section-pad" id="faq">
+      <div className="section-shell faq-layout">
+        <div className="faq-intro">
+          <SectionHeading
+            kicker="Good to know"
+            title="A few things you might be wondering."
+            description="If you have a question that is not covered here, send us a note and we will be happy to discuss it."
+          />
+          <a href="/#contact" className="inline-arrow">
+            Ask us directly <ArrowUpRight size={17} />
+          </a>
         </div>
-
-        <div className="sl-contact-grid">
-          <form
-            className="sl-form"
-            // onSubmit={(e) => {
-            //   e.preventDefault();
-
-            //   const form = e.currentTarget;
-            //   const formData = new FormData(form);
-
-            //   const name = String(formData.get("name") || "").trim();
-            //   const email = String(formData.get("email") || "").trim();
-            //   const phone = String(formData.get("phone") || "").trim();
-            //   const business = String(formData.get("business") || "").trim();
-            //   const project = String(
-            //     formData.get("project") || "Not specified",
-            //   );
-            //   const budget = String(formData.get("budget") || "Not specified");
-            //   const message = String(formData.get("message") || "").trim();
-
-            //   const subject = "New Website Project Inquiry";
-
-            //   const body = [
-            //     "Hello Shubham,",
-            //     "",
-            //     "I am interested in your website development services.",
-            //     "",
-            //     `Name: ${name}`,
-            //     `Email: ${email}`,
-            //     `WhatsApp / Phone: ${phone}`,
-            //     `Business Name: ${business || "Not provided"}`,
-            //     `Website Service: ${project}`,
-            //     `Project Budget: ${budget}`,
-            //     "",
-            //     "Project Details:",
-            //     message,
-            //   ].join("\n");
-
-            //   window.location.href = `mailto:shubh18tech@gmail.com?subject=${encodeURIComponent(
-            //     subject,
-            //   )}&body=${encodeURIComponent(body)}`;
-            // }}
-            onSubmit={(e) => {
-              e.preventDefault();
-
-              if (isSubmitting) return;
-
-              const form = e.currentTarget;
-              const formData = new FormData(form);
-
-              const name = String(formData.get("name") || "").trim();
-              const email = String(formData.get("email") || "").trim();
-              const phone = String(formData.get("phone") || "").trim();
-              const business = String(formData.get("business") || "").trim();
-              const project = String(
-                formData.get("project") || "Not specified",
-              );
-              const budget = String(formData.get("budget") || "Not specified");
-              const message = String(formData.get("message") || "").trim();
-
-              const subject = "New Website Project Inquiry";
-
-              const body = [
-                "Hello Shubham,",
-                "",
-                "I am interested in your website development services.",
-                "",
-                `Name: ${name}`,
-                `Email: ${email || "Not provided"}`,
-                `WhatsApp / Phone: ${phone}`,
-                `Business Name: ${business || "Not provided"}`,
-                `Website Service: ${project}`,
-                `Project Budget: ${budget}`,
-                "",
-                "Project Details:",
-                message,
-              ].join("\n");
-
-              setIsSubmitting(true);
-
-              sessionStorage.setItem("sl-contact-form-submitted", "true");
-              form.reset();
-
-              window.location.href = `mailto:shubh18tech@gmail.com?subject=${encodeURIComponent(
-                subject,
-              )}&body=${encodeURIComponent(body)}`;
-            }}
-          >
-            <div className="sl-form-row">
-              <label>
-                <span>
-                  Full Name <b>*</b>
+        <div className="faq-list">
+          {faqs.map(([q, a], i) => (
+            <div className={`faq-item ${expanded === i ? "open" : ""}`} key={q}>
+              <button
+                onClick={() => setExpanded(expanded === i ? null : i)}
+                aria-expanded={expanded === i}
+              >
+                <span className="faq-number">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
+                <span>{q}</span>
+                <ChevronDown size={18} />
+              </button>
+              <div
+                className="faq-answer"
+                style={{ gridTemplateRows: expanded === i ? "1fr" : "0fr" }}
+              >
+                <div>
+                  <p>{a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("");
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (String(data.websiteTrap || "").trim()) return;
+    setBusy(true);
+    try {
+      if (BUSINESS.formEndpoint) {
+        const response = await fetch(BUSINESS.formEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error("Submission failed");
+        setStatus(
+          "Thank you. Your enquiry has been sent. We will be in touch.",
+        );
+        form.reset();
+      } else if (BUSINESS.email) {
+        const subject = encodeURIComponent(`Website enquiry — ${data.name}`);
+        const body = encodeURIComponent(
+          `Name: ${data.name}\nEmail: ${data.email}\nBusiness: ${data.company || "Not provided"}\nWebsite: ${data.website || "Not provided"}\nService: ${data.service}\nBudget: ${data.budget || "Not provided"}\n\nProject details:\n${data.message}`,
+        );
+        window.location.href = `mailto:${BUSINESS.email}?subject=${subject}&body=${body}`;
+        setStatus(
+          "Your email app should open with the enquiry prepared. Please send it to complete your request.",
+        );
+      } else {
+        setStatus(
+          "The enquiry form is ready, but the team has not configured a receiving email or form endpoint yet. Please add one in BUSINESS settings before publishing.",
+        );
+      }
+    } catch {
+      setStatus(
+        "We could not send your enquiry right now. Please try again or contact us through another configured channel.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="contact-section section-pad" id="contact">
+      <div className="section-shell">
+        <div className="contact-banner" data-reveal>
+          <div className="contact-banner-grain" />
+          <div className="eyebrow">
+            <span className="eyebrow-line" /> HAVE SOMETHING IN MIND?
+          </div>
+          <h2>
+            Have a project in mind?
+            <br />
+            <em>Let’s build something</em> great together.
+          </h2>
+          <p>
+            Tell us about your business and your vision. Let’s discuss how we
+            can bring your next digital experience to life.
+          </p>
+          <a href="#contact-form" className="button button-light">
+            Let’s discuss your project <ArrowUpRight size={17} />
+          </a>
+          <Asterisk className="contact-asterisk" size={160} strokeWidth={0.6} />
+        </div>
+        <div className="contact-layout" id="contact-form">
+          <div className="contact-info">
+            <SectionHeading
+              kicker="Start a conversation"
+              title="Tell us what you’re thinking."
+              description="Share a little about your project. We will review your enquiry and respond using the details you provide."
+            />
+            <div className="contact-direct">
+              <span>DIRECT CONTACT</span>
+              {BUSINESS.email ? (
+                <a href={`mailto:${BUSINESS.email}`}>
+                  {BUSINESS.email}
+                  <ArrowUpRight size={15} />
+                </a>
+              ) : (
+                <p>Email address to be configured</p>
+              )}
+              {BUSINESS.whatsapp ? (
+                <a
+                  href={`https://wa.me/${BUSINESS.whatsapp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WhatsApp us <ArrowUpRight size={15} />
+                </a>
+              ) : null}
+            </div>
+          </div>
+          <form className="contact-form" onSubmit={submit}>
+            <div className="form-row">
+              <label>
+                Your name
                 <input
                   name="name"
-                  type="text"
-                  placeholder="Enter your full name"
+                  placeholder="Name"
                   autoComplete="name"
                   required
+                  minLength={2}
                 />
               </label>
-
               <label>
-                <span>
-                  WhatsApp / Phone <b>*</b>
-                </span>
+                Email address
                 <input
-                  name="phone"
-                  type="tel"
-                  placeholder="Enter your phone number"
-                  autoComplete="tel"
-                  inputMode="numeric"
-                  pattern="[0-9]{1,12}"
-                  maxLength={12}
-                  onInput={(e) => {
-                    e.currentTarget.value = e.currentTarget.value
-                      .replace(/[^0-9]/g, "")
-                      .slice(0, 12);
-                  }}
+                  type="email"
+                  name="email"
+                  placeholder="you@company.com"
+                  autoComplete="email"
                   required
                 />
               </label>
             </div>
-
-            <div className="sl-form-row">
+            <div className="form-row">
               <label>
-                <span>Email Address</span>
+                Company / business
                 <input
-                  name="email"
-                  type="email"
-                  placeholder="Enter your email"
-                  autoComplete="email"
-                />
-              </label>
-
-              <label>
-                <span>Business Name</span>
-                <input
-                  name="business"
-                  type="text"
-                  placeholder="Your business name"
+                  name="company"
+                  placeholder="Business name"
                   autoComplete="organization"
                 />
               </label>
-            </div>
-
-            <div className="sl-form-row">
               <label>
-                <span>Project Budget</span>
-                <select name="budget" defaultValue="">
-                  <option value="" disabled>
-                    Select your budget
-                  </option>
-                  <option>Under ₹2,000</option>
-                  <option>₹2,000–₹5,000</option>
-                  <option>₹5,000–₹10,000</option>
-                  <option>₹10,000+</option>
-                  <option>Need guidance</option>
-                </select>
+                Website URL
+                <input type="url" name="website" placeholder="https://" />
               </label>
+            </div>
+            <div className="form-row">
               <label>
-                <span>
-                  Website Service <b>*</b>
-                </span>
-                <select name="project" defaultValue="" required>
+                Service required
+                <select name="service" required defaultValue="">
                   <option value="" disabled>
                     Select a service
                   </option>
-                  <option>Business Brochure Website</option>
-                  <option>Professional Business Website</option>
-                  <option>Portfolio Website</option>
-                  <option>Landing Page</option>
-                  <option>Website Redesign</option>
-                  <option>Other / Not Sure Yet</option>
+                  <option>Website design & development</option>
+                  <option>UI / UX design</option>
+                  <option>Responsive web design</option>
+                  <option>Website maintenance</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
+              <label>
+                Project budget
+                <select name="budget" defaultValue="">
+                  <option value="">Select a range</option>
+                  <option>Under ₹5,000</option>
+                  <option>₹6,000 – ₹8,000</option>
+                  <option>₹9,000 – ₹10,000</option>
+                  <option>₹11,000+</option>
+                  <option>To be discussed</option>
+                  <option>Other currency / not decided</option>
                 </select>
               </label>
             </div>
-
             <label>
-              <span>
-                Project Details <b>*</b>
-              </span>
+              Tell us about your project
               <textarea
                 name="message"
-                placeholder="Tell me about your business, the website you need, and any specific requirements..."
-                rows={4}
+                placeholder="A little about your business, goals, requirements and timeline..."
+                rows={5}
                 required
+                minLength={10}
               />
             </label>
-
-            {/* <button className="sl-button sl-submit" type="submit">
-              Send Inquiry <span>→</span>
-            </button> */}
-            <button
-              className="sl-button sl-submit"
-              type="submit"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? (
-                <span className="sl-loader" aria-label="Sending inquiry" />
-              ) : (
-                <>
-                  Send Inquiry <span>→</span>
-                </>
-              )}
-            </button>
-
-            <small className="sl-response-note">
-              Your email app will open with your inquiry ready to send.
-            </small>
+            <input
+              className="honeypot"
+              name="websiteTrap"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
+            <div className="form-submit">
+              <p>
+                By submitting, you agree that we may contact you about this
+                enquiry.
+              </p>
+              <button
+                className="button button-dark"
+                type="submit"
+                disabled={busy}
+              >
+                {busy ? "Sending…" : "Send enquiry"} <ArrowUpRight size={17} />
+              </button>
+            </div>
+            {status && (
+              <p className="form-status" role="status">
+                {status}
+              </p>
+            )}
           </form>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className="section reviews-section" id="reviews">
-        <div className="section-heading">
-          <div>
-            <SectionLabel>Client Reviews</SectionLabel>
-            <h2>What My Clients Say</h2>
+function Footer() {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="footer">
+      <div className="section-shell">
+        <div className="footer-top">
+          <div className="footer-brand-col">
+            <Brand light />
             <p>
-              Here’s what some of my clients have to say about their experience
-              working with me.
+              Thoughtful websites for businesses moving forward. Design-led,
+              responsive and made with care.
             </p>
           </div>
-          <a className="text-link" href="#contact">
-            View All Reviews <span>→</span>
-          </a>
-        </div>
-        <div className="review-grid">
-          {reviews.map((review) => (
-            <article className="review-card" key={review.name}>
-              <div className="review-person">
-                {/* <img src={`/assets/${review.image}`} alt="" /> */}
-                <div>
-                  <h3>{review.name}</h3>
-                  <p>{review.role}</p>
-                  <span className="stars">★★★★★</span>
-                </div>
-              </div>
-              <p className="review-text">{review.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <footer className="sl-footer">
-        <img
-          className="sl-footer-background"
-          src={footerImg}
-          alt=""
-          aria-hidden="true"
-        />
-
-        <div className="sl-footer-overlay"></div>
-
-        <div className="sl-footer-content">
-          <div className="sl-footer-bottom">
-            <div className="sl-brand">
-              <span className="sl-footer-logo">
-                <img src={logo} alt="Shubham" />
-              </span>
-              <p>Clean Websites. Stronger Businesses.</p>
-            </div>
-
-            <div className="sl-social">
-              <h4>Follow Me</h4>
-              <div>
-                <a
-                  href="https://www.instagram.com/shubhamk.online"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Instagram"
-                >
-                  <BiLogoInstagramAlt size={30} />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/shubhamkonline"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="LinkedIn"
-                >
-                  <FaLinkedin size={26} />
-                </a>
-              </div>
-            </div>
-
-            <small className="sl-copyright">
-              © 2026 Shubham. All rights reserved.
-            </small>
+          <div className="footer-col">
+            <span>EXPLORE</span>
+            <a href="/#services">Services</a>
+            <a href="/#work">Our work</a>
+            <a href="/#about">About us</a>
+            <a href="/#process">Our process</a>
+          </div>
+          <div className="footer-col">
+            <span>CONNECT</span>
+            {BUSINESS.email ? (
+              <a href={`mailto:${BUSINESS.email}`}>Email us</a>
+            ) : (
+              <span className="footer-muted">Email to be configured</span>
+            )}
+            {BUSINESS.instagram && (
+              <a href={BUSINESS.instagram} target="_blank" rel="noreferrer">
+                Instagram <ArrowUpRight size={13} />
+              </a>
+            )}
+            {BUSINESS.linkedin && (
+              <a href={BUSINESS.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn <ArrowUpRight size={13} />
+              </a>
+            )}
+            <a href="/#contact">
+              Start a project <ArrowUpRight size={13} />
+            </a>
+          </div>
+          <div className="footer-note">
+            <Asterisk size={32} />
+            <p>
+              Good things happen
+              <br />
+              when details matter.
+            </p>
           </div>
         </div>
-      </footer>
+        <div className="footer-bottom">
+          <span>
+            © {year} {BUSINESS.name}. All rights reserved.
+          </span>
+          <div>
+            <Link to="/privacy">Privacy policy</Link>
+            <Link to="/terms">Terms & conditions</Link>
+          </div>
+          <a href="#home" className="back-top">
+            BACK TO TOP ↑
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function LegalPage({ type }: { type: "privacy" | "terms" }) {
+  const privacy = type === "privacy";
+  return (
+    <main className="legal-page">
+      <div className="section-shell">
+        <div className="eyebrow">
+          <span className="eyebrow-line" /> {privacy ? "PRIVACY" : "TERMS"}
+        </div>
+        <h1>{privacy ? "Privacy policy" : "Terms & conditions"}</h1>
+        <p className="legal-updated">
+          Template page — review and replace with your actual business policy
+          before publishing.
+        </p>
+        {privacy ? (
+          <>
+            <h2>Information you provide</h2>
+            <p>
+              When you submit an enquiry, you may provide your name, email
+              address, business details, website and project information. This
+              template does not itself store submissions. If you connect a form
+              provider or backend, update this policy to explain what
+              information is collected, where it is stored and how long it is
+              retained.
+            </p>
+            <h2>How information is used</h2>
+            <p>
+              Information should be used only to respond to enquiries, discuss
+              potential projects and provide services you have requested. Do not
+              publish this page until it accurately reflects your actual
+              practices and any third-party services in use.
+            </p>
+            <h2>Contact</h2>
+            <p>
+              Add your verified business contact details here so visitors can
+              ask questions about privacy.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>Website information</h2>
+            <p>
+              Website content is provided for general information about the
+              services offered. Confirm the accuracy, scope and availability of
+              any service directly with the team before entering into an
+              agreement.
+            </p>
+            <h2>Project agreements</h2>
+            <p>
+              Project scope, pricing, timelines, payment terms, revisions,
+              ownership, hosting and support should be documented and agreed in
+              writing before work begins.
+            </p>
+            <h2>Contact</h2>
+            <p>
+              Add your verified business contact details and have these terms
+              reviewed for your business and applicable laws before publishing.
+            </p>
+          </>
+        )}
+        <Link className="inline-arrow" to="/">
+          Back to home <ArrowUpRight size={16} />
+        </Link>
+      </div>
     </main>
+  );
+}
+
+function NotFound() {
+  return (
+    <main className="not-found">
+      <span>404 / PAGE NOT FOUND</span>
+      <h1>
+        This page took
+        <br />
+        <em>a different turn.</em>
+      </h1>
+      <Link className="button button-dark" to="/">
+        Back to home <ArrowUpRight size={17} />
+      </Link>
+    </main>
+  );
+}
+
+function CursorFollower() {
+  const cursorRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!finePointer) return;
+    const node = cursorRef.current;
+    if (!node) return;
+    let frame = 0;
+    const move = (event: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        node.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+      });
+    };
+    const over = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+      node.classList.toggle(
+        "cursor-active",
+        !!target?.closest("a, button, input, select, textarea"),
+      );
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerover", over, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerover", over);
+    };
+  }, []);
+  return (
+    <div className="custom-cursor" ref={cursorRef} aria-hidden="true">
+      <span />
+    </div>
+  );
+}
+
+function Home() {
+  useReveal();
+  useEffect(() => {
+    document.title = "Shabby — Digital experiences, thoughtfully made";
+  }, []);
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <IntroStrip />
+        <Work />
+        <Services />
+        <WhyUs />
+        <Process />
+        <About />
+        {/* <Team /> */}
+        <ClientExperience />
+        <FAQ />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default function App() {
+  const location = useLocation();
+  const reduce = useReducedMotion();
+  const previousPath = useRef(location.pathname);
+  useEffect(() => {
+    if (previousPath.current !== location.pathname) {
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      previousPath.current = location.pathname;
+    }
+  }, [location.pathname, reduce]);
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        className="app-shell"
+        initial={reduce ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={reduce ? {} : { opacity: 0, y: -6 }}
+        transition={{ duration: 0.24 }}
+      >
+        <CursorFollower />
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/privacy"
+            element={
+              <>
+                <Navbar />
+                <LegalPage type="privacy" />
+                <Footer />
+              </>
+            }
+          />
+          <Route
+            path="/terms"
+            element={
+              <>
+                <Navbar />
+                <LegalPage type="terms" />
+                <Footer />
+              </>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <>
+                <Navbar />
+                <NotFound />
+                <Footer />
+              </>
+            }
+          />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
   );
 }
