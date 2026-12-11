@@ -32,7 +32,6 @@ import FitnessYoga from "../../assets/images/FitnessYoga.png";
 import PropertyDesign from "../../assets/images/PropertyDesign.png";
 import Projects from "../Projects/Projects";
 import emptyVisualImg from "../../assets/images/nlfc.png";
-  
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -1647,50 +1646,6 @@ export default function App() {
         transition={{ duration: 0.24 }}
       >
         <CursorFollower />
-        {/* <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route
-            path="/privacy"
-            element={
-              <>
-                <Navbar />
-                <LegalPage type="privacy" />
-                <Footer />
-              </>
-            }
-          />
-          <Route
-            path="/terms"
-            element={
-              <>
-                <Navbar />
-                <LegalPage type="terms" />
-                <Footer />
-              </>
-            }
-          />
-
-           <Route
-            path="/projects"
-            element={
-              <>
-                <Navbar />
-                <Projects />
-                <Footer />
-              </>
-            }
-          />
-          <Route
-            path="*"
-            element={
-              <>
-                <Navbar />
-                <NotFound />
-                <Footer />
-              </>
-            }
-          />
-        </Routes> */}
         <Routes location={location}>
           <Route path="/" element={<Home />} />
 
