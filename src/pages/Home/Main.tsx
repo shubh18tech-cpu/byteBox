@@ -24,6 +24,16 @@ import {
 import "./Main.css";
 import Pricing from "../Pricing/Pricing";
 
+import BoutiqueDesign from "../../assets/images/BoutiqueDesign.png";
+import MakeOver from "../../assets/images/MakeOver.png";
+import InteriorDesign from "../../assets/images/InteriorDesign.png";
+import WeddingPhotography from "../../assets/images/WeddingPhotography.png";
+import FitnessYoga from "../../assets/images/FitnessYoga.png";
+import PropertyDesign from "../../assets/images/PropertyDesign.png";
+import Projects from "../Projects/Projects";
+import emptyVisualImg from "../../assets/images/nlfc.png";
+  
+
 gsap.registerPlugin(ScrollTrigger);
 
 const BUSINESS = {
@@ -467,6 +477,289 @@ function SectionHeading({
   );
 }
 
+// function SampleWebsites() {
+//   const samples = [
+//     {
+//       number: "01",
+//       category: "SALON & BEAUTY",
+//       title: "Beauty & Salon",
+//       description:
+//         "Elegant digital experiences for salons, beauty studios and professional makeup artists.",
+//       url: "https://your-salon-demo-url.com",
+//     },
+//     {
+//       number: "02",
+//       category: "FOOD & HOSPITALITY",
+//       title: "Restaurant & Cafe",
+//       description:
+//         "Beautiful websites to showcase your menu, atmosphere and restaurant experience.",
+//       url: "https://your-restaurant-demo-url.com",
+//     },
+//     {
+//       number: "03",
+//       category: "HEALTH & FITNESS",
+//       title: "Gym & Fitness",
+//       description:
+//         "Modern fitness websites to present your facilities, memberships and training services.",
+//       url: "https://your-gym-demo-url.com",
+//     },
+//     {
+//       number: "04",
+//       category: "CORPORATE",
+//       title: "Business Website",
+//       description:
+//         "Professional online presence that communicates your business, services and values.",
+//       url: "https://your-business-demo-url.com",
+//     },
+//     {
+//       number: "05",
+//       category: "PERSONAL BRAND",
+//       title: "Portfolio Website",
+//       description:
+//         "A refined digital portfolio to showcase your work, expertise and personal identity.",
+//       url: "https://your-portfolio-demo-url.com",
+//     },
+//     {
+//       number: "06",
+//       category: "EDUCATION",
+//       title: "Coaching & Education",
+//       description:
+//         "Informative websites for coaching classes, educational institutes and academies.",
+//       url: "https://your-coaching-demo-url.com",
+//     },
+//   ];
+
+//   return (
+//     <section className="sample-section section-pad" id="samples">
+//       <div className="section-shell">
+//         <div className="sample-heading">
+//           <SectionHeading
+//             kicker="Explore our capabilities"
+//             title="Ideas brought to the web."
+//             description="Explore sample website experiences created for different industries. Find a direction that feels right for your business."
+//           />
+
+//           <div className="sample-heading-note" data-reveal>
+//             <span>DESIGN / DEVELOPMENT</span>
+//             <strong>
+//               06 <i>+</i>
+//             </strong>
+//             <small>INDUSTRIES TO EXPLORE</small>
+//           </div>
+//         </div>
+
+//         <div className="sample-grid">
+//           {samples.map((sample, index) => (
+//             <article
+//               className="sample-card"
+//               key={sample.number}
+//               data-reveal
+//               style={{ transitionDelay: `${index * 80}ms` }}
+//             >
+//               <div className="sample-card-head">
+//                 <span className="sample-number">{sample.number}</span>
+//                 <span className="sample-category">{sample.category}</span>
+//               </div>
+
+//               <div className="sample-card-body">
+//                 <div className="sample-card-symbol">
+//                   <span />
+//                   <span />
+//                   <span />
+//                 </div>
+
+//                 <h3>{sample.title}</h3>
+//                 <p>{sample.description}</p>
+//               </div>
+
+//               <div className="sample-card-footer">
+//                 <span className="sample-card-label">WEBSITE CONCEPT</span>
+
+//                 <a
+//                   href={sample.url}
+//                   target="_blank"
+//                   rel="noopener noreferrer"
+//                   className="sample-view-link"
+//                   aria-label={`View ${sample.title} live website`}
+//                 >
+//                   View Live Website
+//                   <ArrowUpRight size={17} />
+//                 </a>
+//               </div>
+
+//               <span className="sample-card-watermark">{sample.number}</span>
+//             </article>
+//           ))}
+//         </div>
+
+//         <div className="sample-bottom" data-reveal>
+//           <div>
+//             <span>HAVE SOMETHING DIFFERENT IN MIND?</span>
+//             <h3>
+//               Let's create something <em>unique.</em>
+//             </h3>
+//           </div>
+
+//           <a href="/#contact" className="sample-bottom-link">
+//             Discuss your project
+//             <ArrowUpRight size={18} />
+//           </a>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// }
+
+function SampleWebsites() {
+  const samples = [
+    {
+      number: "01",
+      category: "FASHION & BOUTIQUE",
+      title: "Boutique Design",
+      description:
+        "A stylish boutique website to showcase fashion collections, clothing designs and the latest trends.",
+      url: "https://tamplate-portal.vercel.app/boutiqueDesign",
+      image: BoutiqueDesign,
+    },
+    {
+      number: "02",
+      category: "BEAUTY & MAKEUP",
+      title: "Make Over",
+      description:
+        "An elegant beauty website to showcase makeup services, transformations and professional artistry.",
+      url: "https://tamplate-portal.vercel.app/makeOver",
+      image: MakeOver,
+    },
+    {
+      number: "03",
+      category: "ARCHITECTURE & INTERIORS",
+      title: "Interior Design",
+      description:
+        "A sophisticated interior design website featuring creative spaces, completed projects and design ideas.",
+      url: "https://tamplate-portal.vercel.app/interiorDesign",
+      image: InteriorDesign,
+    },
+    {
+      number: "04",
+      category: "WEDDING & PHOTOGRAPHY",
+      title: "Wedding Photography",
+      description:
+        "A beautiful photography portfolio to showcase wedding stories, memorable moments and creative work.",
+      url: "https://tamplate-portal.vercel.app/weddingPhotography",
+      image: WeddingPhotography,
+    },
+    {
+      number: "05",
+      category: "HEALTH & WELLNESS",
+      title: "Fitness Yoga",
+      description:
+        "A modern wellness website for yoga classes, fitness programs and healthy lifestyle services.",
+      url: "https://tamplate-portal.vercel.app/fitnessYoga",
+      image: FitnessYoga,
+    },
+    {
+      number: "06",
+      category: "REAL ESTATE & PROPERTY",
+      title: "Property Design",
+      description:
+        "A professional property website to present real estate listings, premium spaces and property services.",
+      url: "https://tamplate-portal.vercel.app/propertyDesign",
+      image: PropertyDesign,
+    },
+  ];
+
+  return (
+    <section className="sample-section section-pad" id="samples">
+      <div className="section-shell">
+        <div className="sample-heading">
+          <SectionHeading
+            kicker="Explore our capabilities"
+            title="Ideas brought to the web."
+            description="Explore sample website experiences created for different industries. Find a direction that feels right for your business."
+          />
+
+          <div className="sample-heading-note" data-reveal>
+            <span>DESIGN / DEVELOPMENT</span>
+            <strong>
+              06 <i>+</i>
+            </strong>
+            <small>INDUSTRIES TO EXPLORE</small>
+          </div>
+        </div>
+
+        <div className="sample-grid">
+          {samples.map((sample, index) => (
+            <article
+              className="sample-card"
+              key={sample.number}
+              data-reveal
+              style={{ transitionDelay: `${index * 80}ms` }}
+            >
+              <div className="sample-card-head">
+                <span className="sample-number">{sample.number}</span>
+                <span className="sample-category">{sample.category}</span>
+              </div>
+
+              <a
+                href={sample.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sample-card-image"
+                aria-label={`Preview ${sample.title} website`}
+              >
+                <img
+                  src={sample.image}
+                  alt={`${sample.title} website preview`}
+                  loading="lazy"
+                />
+                {/* <span className="sample-image-overlay">
+                  VIEW WEBSITE <ArrowUpRight size={18} />
+                </span> */}
+              </a>
+
+              <div className="sample-card-body">
+                <h3>{sample.title}</h3>
+                <p>{sample.description}</p>
+              </div>
+
+              <div className="sample-card-footer">
+                {/* <span className="sample-card-label">LIVE WEBSITE</span> */}
+
+                <a
+                  href={sample.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sample-view-link"
+                  aria-label={`View ${sample.title} live website`}
+                >
+                  View Live Website
+                  <ArrowUpRight size={17} />
+                </a>
+              </div>
+
+              <span className="sample-card-watermark">{sample.number}</span>
+            </article>
+          ))}
+        </div>
+
+        <div className="sample-bottom" data-reveal>
+          <div>
+            <span>HAVE SOMETHING DIFFERENT IN MIND?</span>
+            <h3>
+              Let's create something <em>unique.</em>
+            </h3>
+          </div>
+
+          <a href="/#contact" className="sample-bottom-link">
+            Discuss your project
+            <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Work() {
   return (
     <section className="work-section section-pad" id="work">
@@ -485,7 +778,7 @@ function Work() {
         </div>
         <div className="work-empty" data-reveal>
           <div className="empty-visual">
-            <div className="empty-window">
+            {/* <div className="empty-window">
               <div className="window-top">
                 <i />
                 <i />
@@ -494,7 +787,7 @@ function Work() {
               </div>
               <div className="window-body">
                 <div className="window-nav">
-                  <b>YOUR BRAND</b>
+                  <b>SHABBY</b>
                   <span>ABOUT&nbsp;&nbsp; SERVICES&nbsp;&nbsp; CONTACT</span>
                 </div>
                 <div className="window-copy">
@@ -509,7 +802,8 @@ function Work() {
                 <div className="window-shape shape-a" />
                 <div className="window-shape shape-b" />
               </div>
-            </div>
+            </div> */}
+            <img src={emptyVisualImg} alt="" />
             <span className="visual-index">
               FIG. 01 / A CANVAS FOR WHAT'S NEXT
             </span>
@@ -539,12 +833,12 @@ function Work() {
             Have a project for us? <ArrowUpRight size={16} />
           </a>
         </div>
-        <div className="work-projects-action" data-reveal>
+        {/* <div className="work-projects-action" data-reveal>
           <Link to="/projects" className="work-projects-button">
             Explore all projects
             <ArrowUpRight size={18} />
           </Link>
-        </div>
+        </div> */}
       </div>
     </section>
   );
@@ -1301,32 +1595,6 @@ function CursorFollower() {
   );
 }
 
-// function Home() {
-//   useReveal();
-//   useEffect(() => {
-//     document.title = "Shabby — Development Team";
-//   }, []);
-//   return (
-//     <>
-//       <Navbar />
-//       <main>
-//         <Hero />
-//         <IntroStrip />
-//         <Work />
-//         <Services />
-//         <Pricing />
-//         <WhyUs />
-//         <Process />
-//         <About />
-//         {/* <Team /> */}
-//         <ClientExperience />
-//         <FAQ />
-//         <Contact />
-//       </main>
-//       <Footer />
-//     </>
-//   );
-// }
 function Home() {
   useReveal();
 
@@ -1342,6 +1610,7 @@ function Home() {
         <Hero />
         <IntroStrip />
         <Work />
+        <SampleWebsites />
         <Services />
         <WhyUs />
         <Process />
@@ -1378,7 +1647,7 @@ export default function App() {
         transition={{ duration: 0.24 }}
       >
         <CursorFollower />
-        <Routes location={location}>
+        {/* <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route
             path="/privacy"
@@ -1400,6 +1669,64 @@ export default function App() {
               </>
             }
           />
+
+           <Route
+            path="/projects"
+            element={
+              <>
+                <Navbar />
+                <Projects />
+                <Footer />
+              </>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <>
+                <Navbar />
+                <NotFound />
+                <Footer />
+              </>
+            }
+          />
+        </Routes> */}
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+
+          <Route
+            path="/projects"
+            element={
+              <>
+                <Navbar />
+                <Projects />
+                <Footer />
+              </>
+            }
+          />
+
+          <Route
+            path="/privacy"
+            element={
+              <>
+                <Navbar />
+                <LegalPage type="privacy" />
+                <Footer />
+              </>
+            }
+          />
+
+          <Route
+            path="/terms"
+            element={
+              <>
+                <Navbar />
+                <LegalPage type="terms" />
+                <Footer />
+              </>
+            }
+          />
+
           <Route
             path="*"
             element={

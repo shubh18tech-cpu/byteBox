@@ -74,7 +74,7 @@
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -82,10 +82,12 @@
    PRICING CARD
 ========================================= */
 
-.pricing-card {
+ .pricing-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-self: start;
+  height: fit-content;
   min-width: 0;
   padding: 34px 30px 25px;
   background: #fff;
@@ -102,9 +104,9 @@
   box-shadow: 0 24px 55px rgba(14, 14, 16, 0.075);
 }
 
-.pricing-card-top {
+/* .pricing-card-top {
   flex: 1;
-}
+} */
 
 .pricing-plan-meta {
   display: flex;
@@ -143,7 +145,7 @@
 }
 
 .pricing-description {
-  min-height: 65px;
+  /* min-height: 65px; */
   margin: 24px 0 29px;
   color: #77777c;
   font-size: 13px;
