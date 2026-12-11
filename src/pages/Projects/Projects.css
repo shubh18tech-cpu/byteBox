@@ -800,8 +800,8 @@
   justify-content: center;
   gap: 18px;
   color: #f2f2f5;
-  background: #0e0e10;
-  border: 1px solid #0e0e10;
+  background: #da0d12;
+  border: 1px solid #da0d12;
   text-decoration: none;
   font-size: 14px;
   font-weight: 650;
@@ -810,7 +810,7 @@
 
 .work-projects-button:hover {
   background: transparent;
-  color: #0e0e10;
+  color: #da0d12;
 }
 
 /* =========================================
@@ -854,8 +854,8 @@
 }
 
 .why-section .inline-arrow {
-  color: #f2f2f5 !important;
-  border-color: #777781 !important;
+  color: #da0d12 !important;
+  border-color: #da0d12 !important;
 }
 
 .why-section .why-grid {

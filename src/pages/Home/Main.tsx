@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import "./Main.css";
+import Pricing from "../Pricing/Pricing";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -29,7 +30,8 @@ const BUSINESS = {
   name: "SHABBY",
   email: "shubh18tech@gmail.com", // e.g. hello@yourdomain.com
   whatsapp: "917999720862", // international format, digits only, e.g. 919876543210
-  instagram: "https://www.instagram.com/shubhamk.online/?utm_source=chatgpt.com",
+  instagram:
+    "https://www.instagram.com/shubhamk.online/?utm_source=chatgpt.com",
   linkedin: "",
   website: "https://shubhamk.online/", // canonical URL, e.g. https://yourdomain.com
   formEndpoint: "", // optional Formspree / your own API endpoint
@@ -989,8 +991,9 @@ function Contact() {
               <span>DIRECT CONTACT</span>
               {BUSINESS.email ? (
                 <a href={`mailto:${BUSINESS.email}`}>
-                  {BUSINESS.email}
-                  <ArrowUpRight size={15} />
+                  {/* {BUSINESS.email} */}
+                  E-Mail
+                  <ArrowUpRight size={15} color="#da0d12" />
                 </a>
               ) : (
                 <p>Email address to be configured</p>
@@ -1001,7 +1004,7 @@ function Contact() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  WhatsApp us <ArrowUpRight size={15} />
+                  WhatsApp us <ArrowUpRight size={15} color="#da0d12" />
                 </a>
               ) : null}
             </div>
@@ -1298,14 +1301,43 @@ function CursorFollower() {
   );
 }
 
+// function Home() {
+//   useReveal();
+//   useEffect(() => {
+//     document.title = "Shabby — Development Team";
+//   }, []);
+//   return (
+//     <>
+//       <Navbar />
+//       <main>
+//         <Hero />
+//         <IntroStrip />
+//         <Work />
+//         <Services />
+//         <Pricing />
+//         <WhyUs />
+//         <Process />
+//         <About />
+//         {/* <Team /> */}
+//         <ClientExperience />
+//         <FAQ />
+//         <Contact />
+//       </main>
+//       <Footer />
+//     </>
+//   );
+// }
 function Home() {
   useReveal();
+
   useEffect(() => {
-    document.title = "Shabby — Digital experiences, thoughtfully made";
+    document.title = "Shabby — Development Team";
   }, []);
+
   return (
     <>
       <Navbar />
+
       <main>
         <Hero />
         <IntroStrip />
@@ -1313,12 +1345,13 @@ function Home() {
         <Services />
         <WhyUs />
         <Process />
+        <Pricing />
         <About />
-        {/* <Team /> */}
         <ClientExperience />
         <FAQ />
         <Contact />
       </main>
+
       <Footer />
     </>
   );
@@ -1382,4 +1415,3 @@ export default function App() {
     </AnimatePresence>
   );
 }
-
